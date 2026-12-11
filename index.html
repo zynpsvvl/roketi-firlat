@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Roketi Fırlat! – Kuvvetin Etkileri</title>
+<meta name="claude:search" content="A 3D space quiz game for 4th-grade science about how forces change motion and shape. Players answer questions to fill a rocket's fuel tank with ten cells and launch it, alone or in a two-player race. Includes drag-and-drop arrow and sorting questions, lesson videos, and teacher and parent report screens.">
+<meta name="theme-color" content="#1B1442">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="gl"></canvas>
+
+<!-- ÜST ÇUBUK (her ekranda) -->
+<div id="topbar">
+  <button class="ib" id="btnBack" title="Geri" hidden>←<span> Geri</span></button>
+  <div class="spacer"></div>
+  <button class="ib" id="btnMusic" title="Müzik">♫</button>
+  <button class="ib" id="btnSound" title="Ses">🔊</button>
+  <button class="ib" id="btnFull" title="Tam ekran">⛶</button>
+</div>
+
+<!-- AÇILIŞ -->
+<section class="screen" id="s-splash">
+  <div class="splash-box">
+    <div class="tag">OYUNLA ÖĞRENİYORUM</div>
+    <h1 class="logo"><span class="l1">ROKETİ</span><span class="l2">FIRLAT!</span></h1>
+    <div class="sub">Kuvvetin Cisimler Üzerindeki Etkileri</div>
+    <button class="big-btn" id="btnPlay">▶ OYNA</button>
+    <div class="splash-links">
+      <button class="pill" id="btnLearn">📖 Konuyu Öğren</button>
+      <button class="pill" id="btnHow">❓ Nasıl Oynanır?</button>
+    </div>
+  </div>
+  <div class="splash-foot">
+    <button class="link" id="btnParent">👨‍👩‍👧 Veli</button>
+    <span id="netState" class="net"></span>
+    <button class="link" id="btnTeacher">🔒 Öğretmen</button>
+  </div>
+</section>
+
+<!-- MOD SEÇİMİ -->
+<section class="screen" id="s-mode" hidden>
+  <div class="panel-title"><h2>Roketi Fırlat!</h2><p>Her doğru cevap roketine bir yakıt hücresi ekler. 10 hücreyi doldur, roketini uzaya fırlat!</p></div>
+  <div class="mode-cards">
+    <button class="mode-card teal" id="modeSingle">
+      <div class="mc-ic" id="mcSingleImg"></div>
+      <div><h3>Tek Oyuncu</h3><span class="chip">⏱ <b id="singleSec">60</b> saniye</span><span class="chip y">⭐ Sonucun öğretmenine gider</span><span class="go">▶ Oyna</span></div>
+    </button>
+    <button class="mode-card pink" id="modeDouble">
+      <div class="mc-ic two" id="mcDoubleImg"></div>
+      <div><h3>İki Oyuncu</h3><span class="chip">⏱ 40, 50 ya da 60 saniye</span><span class="chip p">🚀 Yan yana roket yarışı</span><span class="go">▶ Oyna</span></div>
+    </button>
+  </div>
+  <p class="hint" id="doubleHint" hidden>İki oyunculu yarış için tahtayı ya da tableti yatay kullanın.</p>
+</section>
+
+<!-- OYUNCU SEÇİMİ -->
+<section class="screen" id="s-player" hidden>
+  <div class="card wide">
+    <h2 id="plTitle">Adını seç</h2>
+    <div id="nameArea">
+      <input id="nameSearch" class="inp" placeholder="🔎 Adını ara..." autocomplete="off">
+      <div id="nameGrid" class="name-grid"></div>
+    </div>
+    <div id="nameFree" hidden><input id="nameInput" class="inp big" maxlength="24" placeholder="Adını yaz" autocomplete="off"></div>
+    <h3 class="mt">Astronotunu seç</h3>
+    <div class="avatars" id="avatarRow"></div>
+    <button class="big-btn sm" id="btnPlNext" disabled>Devam ▶</button>
+  </div>
+</section>
+
+<!-- SÜRE SEÇİMİ -->
+<section class="screen" id="s-time" hidden>
+  <div class="card">
+    <h2>İki Oyuncu</h2>
+    <div class="vs" id="vsRow"></div>
+    <h3>Oyun süresini seçelim.</h3>
+    <div class="times"><button data-t="40">40<small>saniye</small></button><button data-t="50">50<small>saniye</small></button><button data-t="60" class="on">60<small>saniye</small></button></div>
+    <button class="big-btn sm" id="btnTimeGo">▶ Başla</button>
+  </div>
+</section>
+
+<!-- OYUN -->
+<section class="screen game" id="s-game" hidden>
+  <div id="hud"></div>
+  <div id="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="tr-bg"/><circle cx="50" cy="50" r="44" class="tr-fg" id="timerArc"/></svg><span id="timerTxt">60</span></div>
+  <button class="ib pause" id="btnPause">❚❚</button>
+  <div id="qwrap"></div>
+  <div id="bigMsg"></div>
+</section>
+
+<!-- MODALLAR -->
+<div class="modal" id="m-how" hidden><div class="mbox">
+  <h2>Nasıl Oynanır?</h2>
+  <div class="steps">
+    <div><b>1</b><div class="st-ic">❓</div><h4>Soruyu oku</h4><p>Saat çalışırken soruyu dikkatle oku.</p></div>
+    <div><b>2</b><div class="st-ic">👆</div><h4>Doğru cevabı seç</h4><p>Dokun ya da sürükle. Her sorunun tek cevap hakkı var.</p></div>
+    <div><b>3</b><div class="st-ic">🚀</div><h4>Roketi fırlat</h4><p>Her doğru cevap 1 yakıt. 3 doğru üst üste: Turbo +1! 10 yakıtta roket uçar.</p></div>
+  </div>
+  <div class="cups-mini"><span>🥉 4 yakıt <i>Bronz Kupa</i></span><span>🥈 7 yakıt <i>Gümüş Kupa</i></span><span>🏆 10 yakıt <i>Altın Kupa</i></span></div>
+  <button class="big-btn sm" data-close>✓ Anladım</button>
+</div></div>
+
+<div class="modal" id="m-pause" hidden><div class="mbox sm">
+  <h2>Oyun durdu</h2><p>Hazır olunca devam edebilirsin.</p>
+  <div class="row"><button class="btn ghost" id="btnQuit">⌂ Ana Menü</button><button class="big-btn sm" id="btnResume">▶ Devam</button></div>
+</div></div>
+
+<div class="modal" id="m-result" hidden><div class="mbox" id="resultBox"></div></div>
+<div class="modal" id="m-wrongs" hidden><div class="mbox"><h2>Yanlış yaptığım sorular</h2><div id="wrongList" class="wrong-list"></div><button class="big-btn sm" data-close>✓ Kapat</button></div></div>
+
+<div class="modal" id="m-help" hidden><div class="mbox sm help">
+  <div class="help-av" id="helpAv"></div>
+  <h2 id="helpTitle">Roketin yakıtı biraz eksik kaldı!</h2>
+  <p id="helpText">Bu konuyu tekrar çalışmak ister misin?</p>
+  <div class="row"><button class="btn ghost" id="helpLater">Sonra</button><button class="big-btn sm" id="helpWatch">▶ Videoyu İzle</button></div>
+</div></div>
+
+<div class="modal" id="m-video" hidden><div class="mbox video-box">
+  <div class="vid-head"><h2>📖 Konuyu Öğren</h2><button class="ib dark" data-close>✕</button></div>
+  <div class="vid-body">
+    <video id="vid" playsinline controls preload="metadata"></video>
+    <div class="chapters" id="chapters"></div>
+  </div>
+  <div class="row" id="vidActions"></div>
+</div></div>
+
+<div class="modal" id="m-mini" hidden><div class="mbox"><div id="miniBox"></div></div></div>
+
+<div class="modal" id="m-teacher" hidden><div class="mbox xl" id="teacherBox"></div></div>
+<div class="modal" id="m-parent" hidden><div class="mbox xl" id="parentBox"></div></div>
+
+<div id="toast"></div>
+<div id="confetti"></div>
+
+<script src="js/config.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
