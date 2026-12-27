@@ -7,18 +7,27 @@
               yon       = yön değiştirici etki                           (Video 4)
               sekil     = şekil değiştirici etki, esnek maddeler         (Video 5)
    t (tip):   mc = çoktan seçmeli (ilk şık doğru, oyunda karışır)
+              kutup = iki mıknatıs: f = birbirine bakan kutuplar, cevap çeker/iter
               ic = itme mi, çekme mi?
               ok = kuvvet okunu sürükle (a: left/right/up/down)
               sirala = kutulara ayır (items: [ikon, metin, doğru kutu])
    e (resim): emoji ya da "#ikon" (aşağıdaki çizimlerden)
    ========================================================= */
 window.KONULAR = {
-  hareket:   { ad: 'Kuvvet ve Hareket',  video: 1, renk: '#3B82C4' },
-  hizlanma:  { ad: 'Hızlandırma',        video: 2, renk: '#3FA35B' },
-  yavaslama: { ad: 'Yavaşlatma',         video: 3, renk: '#D9434E' },
-  yon:       { ad: 'Yön Değiştirme',     video: 4, renk: '#8E6CCF' },
-  sekil:     { ad: 'Şekil Değiştirme',   video: 5, renk: '#F08A3C' }
+  hareket:   { ad: 'Kuvvet ve Hareket',  video: 1, renk: '#3B82C4', grup: 'kuvvet' },
+  hizlanma:  { ad: 'Hızlandırma',        video: 2, renk: '#3FA35B', grup: 'kuvvet' },
+  yavaslama: { ad: 'Yavaşlatma',         video: 3, renk: '#D9434E', grup: 'kuvvet' },
+  yon:       { ad: 'Yön Değiştirme',     video: 4, renk: '#8E6CCF', grup: 'kuvvet' },
+  sekil:     { ad: 'Şekil Değiştirme',   video: 5, renk: '#F08A3C', grup: 'kuvvet' },
+  // Mıknatıs videosu hazır olunca video: 7 yapılacak
+  miknatis:  { ad: 'Mıknatıs',           video: null, renk: '#E2474F', grup: 'miknatis' }
 };
+// Oyun başındaki konu seçimi
+window.KONU_GRUPLARI = [
+  { id: 'kuvvet',   ad: 'Kuvvet ve Hareket' },
+  { id: 'miknatis', ad: 'Mıknatıs' },
+  { id: 'hepsi',    ad: 'Hepsi karışık' }
+];
 
 window.SORULAR = [
   // ---------------- KUVVET VE HAREKET ----------------
@@ -89,11 +98,46 @@ window.SORULAR = [
   {id:'s10',k:'sekil',t:'mc',e:'#yay',s:'Yayı sıkıştırıp bıraktık.',q:'Yaya ne oldu?',o:['Eski hâline döndü.','Sıkışık kaldı.','Rengi değişti.']},
   {id:'s11',k:'sekil',t:'sirala',q:'Kuvvet kalkınca eski hâline döner mi?',bins:['Eski hâline döner','Eski hâline dönmez'],items:[['🧽','Sünger',0],['#hamur','Oyun hamuru',1],['#lastik','Paket lastiği',0],['#kagit','Buruşan kâğıt',1]]},
   {id:'s12',k:'sekil',t:'sirala',q:'Esnek olanları ve olmayanları ayır.',bins:['Esnek','Esnek değil'],items:[['#yay','Yay',0],['#tel','Bükülen tel',1],['🎈','Balon',0],['#folyo','Buruşan folyo',1]]},
-  {id:'s13',k:'sekil',t:'mc',q:'Hangisi esnek bir maddedir?',o:['Yay','Oyun hamuru','Buruşmuş kâğıt']}
+  {id:'s13',k:'sekil',t:'mc',q:'Hangisi esnek bir maddedir?',o:['Yay','Oyun hamuru','Buruşmuş kâğıt']},
+
+  // ---------------- MIKNATIS ----------------
+  {id:'m01',k:'miknatis',t:'mc',e:'🧲',q:'Demir, nikel ve kobalt gibi maddeleri temas etmeden çeken cisme ne denir?',o:['Mıknatıs','Pusula','Termometre']},
+  {id:'m02',k:'miknatis',t:'mc',e:'#miknatis',q:'Mıknatısın çekim gücü en çok nerededir?',o:['Uçlarında (kutuplarında)','Ortasında','Her yerinde aynı']},
+  {id:'m03',k:'miknatis',t:'mc',e:'#miknatis',q:'Mıknatısın kuzey kutbu hangi harfle gösterilir?',o:['N','S','K']},
+  {id:'m04',k:'miknatis',t:'mc',e:'#miknatis',q:'Mıknatısın güney kutbu hangi harfle gösterilir?',o:['S','N','G']},
+  {id:'m05',k:'miknatis',t:'mc',e:'📎',s:'Mıknatısı ataşlara yavaş yavaş yaklaştırıyoruz.',q:'Mıknatıs ataşlara yaklaştıkça çekim nasıl değişir?',o:['Artar.','Azalır.','Değişmez.']},
+  {id:'m06',k:'miknatis',t:'mc',e:'📄',s:'Mıknatıs ile ataşın arasına bir kâğıt koyduk.',q:'Ne olur?',o:['Mıknatıs ataşı yine çeker.','Mıknatıs ataşı hiç çekmez.','Mıknatıs ataşı iter.']},
+  {id:'m07',k:'miknatis',t:'mc',e:'🥛',s:'Su dolu bardağın dibindeki ataşı, bardağın dışından mıknatısla hareket ettirdik.',q:'Bu durum neyi gösterir?',o:['Mıknatısın etkisi cam ve sudan geçer.','Ataş plastikten yapılmıştır.','Su bir mıknatıstır.']},
+  {id:'m08',k:'miknatis',t:'mc',e:'#miknatis',s:'Çubuk mıknatısı ortadan ikiye böldük.',q:'Parçalar için hangisi doğrudur?',o:['Her parçanın N ve S kutbu olur.','Her parçanın tek kutbu olur.','Parçaların mıknatıslığı kaybolur.']},
+  {id:'m09',k:'miknatis',t:'mc',e:'🧭',q:'Pusulanın iğnesi neden hep kuzeyi gösterir?',o:['İğnesi mıknatıs olduğu için','Rüzgâr ittiği için','İğnesi plastik olduğu için']},
+  {id:'m10',k:'miknatis',t:'mc',e:'⛰️',q:'Doğal mıknatıslar nereden elde edilir?',o:['Kayaçlardan','Bitkilerden','Denizden']},
+  {id:'m11',k:'miknatis',t:'mc',e:'#atnali',q:'Hangisi bir mıknatıs çeşidi değildir?',o:['Yıldız mıknatıs','At nalı mıknatıs','Çubuk mıknatıs']},
+  {id:'m12',k:'miknatis',t:'mc',q:'Hangisi mıknatısla ilgili YANLIŞ bir bilgidir?',o:['Mıknatıs bütün metalleri çeker.','Mıknatısın iki kutbu vardır.','Mıknatıs dokunmadan çekebilir.']},
+  {id:'m13',k:'miknatis',t:'mc',q:'Hangisinde mıknatıs kullanılmaz?',o:['Plastik tabak','Buzdolabı kapağı','Hoparlör']},
+  {id:'m14',k:'miknatis',t:'kutup',f:['S','N']},
+  {id:'m15',k:'miknatis',t:'kutup',f:['N','N']},
+  {id:'m16',k:'miknatis',t:'kutup',f:['S','S']},
+  {id:'m17',k:'miknatis',t:'kutup',f:['N','S']},
+  {id:'m18',k:'miknatis',t:'mc',big:['N','?'],s:'İki mıknatıs birbirini itiyor. Soldaki mıknatısın ucu N.',q:'Sağdaki mıknatısın bu uca bakan ucu hangisidir?',o:['N','S']},
+  {id:'m19',k:'miknatis',t:'sirala',q:'Mıknatıs bunları çeker mi?',bins:['Mıknatıs çeker','Mıknatıs çekmez'],items:[['#civi','Demir çivi',0],['📎','Ataş',0],['📏','Plastik cetvel',1],['#kasik','Tahta kaşık',1]]},
+  {id:'m20',k:'miknatis',t:'sirala',q:'Mıknatıs bunları çeker mi?',bins:['Mıknatıs çeker','Mıknatıs çekmez'],items:[['#igne','Toplu iğne',0],['🔩','Demir vida',0],['🥛','Cam bardak',1],['📄','Kâğıt',1]]},
+  {id:'m21',k:'miknatis',t:'sirala',q:'Mıknatıs bunları çeker mi?',bins:['Mıknatıs çeker','Mıknatıs çekmez'],items:[['🧷','Çengelli iğne',0],['#nikel','Nikel',0],['#tel','Bakır tel',1],['#folyo','Alüminyum folyo',1]]},
+  {id:'m22',k:'miknatis',t:'sirala',q:'Birbirine bakan kutupları doğru kutuya taşı.',bins:['Aynı kutuplar','Zıt kutuplar'],items:[['🧲','N – N',0],['🧲','S – S',0],['🧲','N – S',1],['🧲','S – N',1]]}
 ];
 
 /* Küçük çizimler (emoji olmayan nesneler için) */
 window.IKONLAR = {
+  miknatis:'<svg viewBox="0 0 100 100"><rect x="8" y="34" width="42.0" height="32" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><rect x="50.0" y="34" width="42.0" height="32" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><text x="29.0" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text><text x="71.0" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text></svg>',
+  atnali:'<svg viewBox="0 0 100 100"><path d="M22 70V42a28 28 0 0 1 56 0v28" fill="none" stroke="#3A2A2A" stroke-width="24" stroke-linecap="butt"/><path d="M22 70V42a28 28 0 0 1 56 0v28" fill="none" stroke="#B9B3D6" stroke-width="16"/><rect x="10" y="62" width="24" height="20" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><rect x="66" y="62" width="24" height="20" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><text x="22" y="78" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text><text x="78" y="78" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text></svg>',
+  kutupsoru:'<svg viewBox="0 0 100 100"><rect x="2" y="36" width="23.0" height="28" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><rect x="25.0" y="36" width="23.0" height="28" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><text x="13.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text><text x="36.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text><rect x="52" y="36" width="23" height="28" rx="5" fill="#FFE680" stroke="#3A2A2A" stroke-width="4"/><text x="63.5" y="57" font-size="20" font-weight="700" fill="#3A2A2A" text-anchor="middle" font-family="Poppins,Arial">?</text><rect x="75" y="36" width="23" height="28" rx="5" fill="#C7CCD3" stroke="#3A2A2A" stroke-width="4"/><path d="M40 24l-10-6m30 6l10-6" stroke="#E2474F" stroke-width="4" stroke-linecap="round"/></svg>',
+  civi:'<svg viewBox="0 0 100 100"><rect x="20" y="22" width="40" height="10" rx="3" fill="#9AA3B5" stroke="#3A2A2A" stroke-width="4"/><path d="M36 32h8v40l-4 12-4-12z" fill="#B9C0CE" stroke="#3A2A2A" stroke-width="4" stroke-linejoin="round"/></svg>',
+  kasik:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="30" rx="16" ry="20" fill="#D9A066" stroke="#3A2A2A" stroke-width="4"/><rect x="45" y="48" width="10" height="42" rx="5" fill="#D9A066" stroke="#3A2A2A" stroke-width="4"/><path d="M44 24q6-8 12 0" stroke="#B57F45" stroke-width="3" fill="none"/></svg>',
+  igne:'<svg viewBox="0 0 100 100"><line x1="28" y1="78" x2="70" y2="30" stroke="#3A2A2A" stroke-width="7" stroke-linecap="round"/><line x1="28" y1="78" x2="70" y2="30" stroke="#C7CCD3" stroke-width="3" stroke-linecap="round"/><circle cx="72" cy="27" r="10" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/></svg>',
+  nikel:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#C9CED8" stroke="#3A2A2A" stroke-width="4"/><circle cx="50" cy="50" r="24" fill="none" stroke="#9AA3B5" stroke-width="3"/><text x="50" y="58" font-size="22" font-weight="700" fill="#3A2A2A" text-anchor="middle" font-family="Poppins,Arial">Ni</text></svg>',
+  nn:'<svg viewBox="0 0 100 100"><rect x="2" y="36" width="23.0" height="28" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><rect x="25.0" y="36" width="23.0" height="28" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><text x="13.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text><text x="36.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text><rect x="52" y="36" width="23.0" height="28" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><rect x="75.0" y="36" width="23.0" height="28" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><text x="63.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text><text x="86.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text></svg>',
+  ss:'<svg viewBox="0 0 100 100"><rect x="2" y="36" width="23.0" height="28" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><rect x="25.0" y="36" width="23.0" height="28" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><text x="13.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text><text x="36.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text><rect x="52" y="36" width="23.0" height="28" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><rect x="75.0" y="36" width="23.0" height="28" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><text x="63.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text><text x="86.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text></svg>',
+  ns:'<svg viewBox="0 0 100 100"><rect x="2" y="36" width="23.0" height="28" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><rect x="25.0" y="36" width="23.0" height="28" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><text x="13.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text><text x="36.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text><rect x="52" y="36" width="23.0" height="28" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><rect x="75.0" y="36" width="23.0" height="28" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><text x="63.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text><text x="86.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text></svg>',
+  sn:'<svg viewBox="0 0 100 100"><rect x="2" y="36" width="23.0" height="28" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><rect x="25.0" y="36" width="23.0" height="28" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><text x="13.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text><text x="36.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text><rect x="52" y="36" width="23.0" height="28" rx="5" fill="#E2474F" stroke="#3A2A2A" stroke-width="4"/><rect x="75.0" y="36" width="23.0" height="28" rx="5" fill="#3B82C4" stroke="#3A2A2A" stroke-width="4"/><text x="63.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">N</text><text x="86.5" y="57.0" font-size="20" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">S</text></svg>',
   hamur:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="62" rx="40" ry="24" fill="#EE8FB2" stroke="#3A2A2A" stroke-width="5"/><path d="M28 58q6 8 12 0M46 60q6 8 12 0M64 58q6 8 12 0" stroke="#C9668C" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
   kagit:'<svg viewBox="0 0 100 100"><polygon points="50,12 62,26 82,22 78,42 90,56 74,66 72,86 54,78 38,90 32,72 12,66 24,52 14,34 34,30" fill="#fff" stroke="#3A2A2A" stroke-width="5" stroke-linejoin="round"/><path d="M34 40l18 12 14-16M40 66l22-6" stroke="#B9B9B9" stroke-width="4" fill="none"/></svg>',
   lastik:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="38" ry="22" fill="none" stroke="#3A2A2A" stroke-width="14"/><ellipse cx="50" cy="50" rx="38" ry="22" fill="none" stroke="#E7B24A" stroke-width="7"/></svg>',

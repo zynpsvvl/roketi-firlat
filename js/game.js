@@ -49,6 +49,9 @@ $('#btnPlay').onclick=()=>{SES.click();show('s-mode');const ok=innerWidth>=900&&
 $('#btnHow').onclick=()=>{SES.click();modal('m-how');};
 $('#btnLearn').onclick=()=>{SES.click();openVideo(1,{});};
 $('#singleSec').textContent=AYAR.TEK_SURE||60;
+S.konu=VERI.LS.get('rf_konu','hepsi');
+function renderKonu(){const w=$('#konuSec');w.innerHTML='<span>Konu:</span>';KONU_GRUPLARI.forEach(k=>{const b=el('button',k.id===S.konu?'on':'',esc(k.ad));b.onclick=()=>{SES.click();S.konu=k.id;VERI.LS.set('rf_konu',k.id);renderKonu();};w.appendChild(b);});}
+renderKonu();
 $('#modeSingle').onclick=()=>{SES.click();S.mode='single';S.players=[];S.pIdx=0;showPlayer();};
 $('#modeDouble').onclick=()=>{SES.click();S.mode='double';S.players=[];S.pIdx=0;showPlayer();};
 
@@ -75,13 +78,14 @@ $$('.times button').forEach(b=>b.onclick=()=>{SES.click();$$('.times button').fo
 $('#btnTimeGo').onclick=()=>{SES.click();startGame();};
 
 /* ---------------- soru seçimi (akıllı) ---------------- */
-function weakKonu(stats){let best=null,br=1;for(const k in KONULAR){const s=stats[k];if(!s||s.tamam)continue;const n=s.d+s.y;if(n<2)continue;const r=s.d/n;if(r<0.8&&r<br){br=r;best=k;}}return best;}
-function pickQ(P){if(window.__forceQ&&window.__forceQ.length){const q=QBYID[window.__forceQ.shift()];P.asked.add(q.id);return q;}const weak=weakKonu(P.stats);let pool=SORULAR.filter(q=>!P.asked.has(q.id));
+function weakKonu(stats){let best=null,br=1;for(const k in KONULAR){if(G&&G.grup&&G.grup!=='hepsi'&&KONULAR[k].grup!==G.grup)continue;const s=stats[k];if(!s||s.tamam)continue;const n=s.d+s.y;if(n<2)continue;const r=s.d/n;if(r<0.8&&r<br){br=r;best=k;}}return best;}
+const inGrup=q=>!G||!G.grup||G.grup==='hepsi'||KONULAR[q.k].grup===G.grup;
+function pickQ(P){if(window.__forceQ&&window.__forceQ.length){const q=QBYID[window.__forceQ.shift()];P.asked.add(q.id);return q;}const weak=weakKonu(P.stats);const ALL=SORULAR.filter(inGrup);let pool=ALL.filter(q=>!P.asked.has(q.id));
   const fresh=pool.filter(q=>!P.recent.includes(q.id));if(fresh.length>=6)pool=fresh;
   if(weak&&Math.random()<0.5){const w=pool.filter(q=>q.k===weak);if(w.length)pool=w;}
   // sürükle-bırak soruları art arda gelmesin
   if(P.lastDrag){const nd=pool.filter(q=>q.t!=='ok'&&q.t!=='sirala');if(nd.length)pool=nd;}
-  if(!pool.length){P.asked.clear();pool=SORULAR.slice();}
+  if(!pool.length){P.asked.clear();pool=ALL.slice();}
   const q=pool[Math.floor(Math.random()*pool.length)];P.asked.add(q.id);P.lastDrag=(q.t==='ok'||q.t==='sirala');return q;}
 function updStats(P,q,ok){const s=P.stats[q.k]||(P.stats[q.k]={d:0,y:0,seri:0,tamam:false});if(ok){s.d++;s.seri++;if(s.seri>=3)s.tamam=true;}else{s.y++;s.seri=0;s.tamam=false;}
   VERI.saveStats(P.name,P.stats);P.recent.push(q.id);VERI.saveRecent(P.name,P.recent);
@@ -89,7 +93,7 @@ function updStats(P,q,ok){const s=P.stats[q.k]||(P.stats[q.k]={d:0,y:0,seri:0,ta
 
 /* ---------------- oyun ---------------- */
 function startGame(){const two=S.mode==='double';const dur=two?+($('.times button.on')?.dataset.t||60):(AYAR.TEK_SURE||60);
-  G={two,dur,left:dur,running:false,paused:false,ended:false,helped:false,players:S.players.map((p,i)=>({...p,idx:i,color:AVATARLAR[p.av].renk,fuel:0,correct:0,wrong:0,streak:0,best:0,turbo:0,
+  G={grup:S.konu||'hepsi',two,dur,left:dur,running:false,paused:false,ended:false,helped:false,players:S.players.map((p,i)=>({...p,idx:i,color:AVATARLAR[p.av].renk,fuel:0,correct:0,wrong:0,streak:0,best:0,turbo:0,
     answers:[],asked:new Set(),stats:VERI.stats(p.name),recent:VERI.recent(p.name),konu:{},fastRun:0,wrongRun:0,acele:false,zorlandi:false,lock:true,q:null}))};
   if(world){world.setup(G.players.map(p=>({renk:p.color})));}
   show('s-game');$('#qwrap').className=two?'two':'';$('#qwrap').innerHTML='';$('#qwrap').style.opacity='1';
@@ -117,20 +121,31 @@ function pic(e){if(!e)return '';if(e[0]==='#')return `<div class="qpic">${IKONLA
 function icon(e){return e[0]==='#'?(IKONLAR[e.slice(1)]||''):e;}
 function nextQ(P,first){if(!G||G.ended)return;const q=pickQ(P);P.q=q;const card=renderQ(q,P,(ok,given,extra)=>answer(P,q,ok,given,extra,card));card.style.setProperty('--c',P.color);
   P.slot.innerHTML='';P.slot.appendChild(card);if(!first){card.classList.add('enter');P.lock=false;P.shownAt=performance.now();}setGameView();}
-function correctText(q){if(q.t==='mc')return q.o[0];if(q.t==='ic')return q.a==='itme'?'İtme':'Çekme';if(q.t==='ok')return YONAD[q.a]+' '+YON[q.a];if(q.t==='sirala')return q.items.map(it=>`${it[1]} → ${q.bins[it[2]]}`).join(', ');return '';}
+function correctText(q){if(q.t==='kutup')return q.f[0]!==q.f[1]?'Çeker':'İter';if(q.t==='mc')return q.o[0];if(q.t==='ic')return q.a==='itme'?'İtme':'Çekme';if(q.t==='ok')return YONAD[q.a]+' '+YON[q.a];if(q.t==='sirala')return q.items.map(it=>`${it[1]} → ${q.bins[it[2]]}`).join(', ');return '';}
 function renderQ(q,P,done){const card=el('div','qcard');let answered=false;const fin=(ok,given,extra)=>{if(answered||(P&&P.lock))return;answered=true;card.classList.add('locked');done(ok,given,extra);};
   if(q.t==='mc'||q.t==='ic'){
     const qtext=q.t==='ic'?'Bu bir itme mi, çekme mi?':q.q;
     card.appendChild(el('div','qhead',`${pic(q.e)}<div class="qtext">${q.s?`<div class="s">${esc(q.s)}</div>`:''}<div class="q">${esc(qtext)}</div></div>`));
+    if(q.big)card.appendChild(el('div','kutupvis',kutupSvg(q.big)));
     const opts=el('div','opts'+(q.t==='ic'?' two-col':''));
     const list=q.t==='ic'?[['İtme','itme'],['Çekme','çekme']]:shuffle(q.o.map((o,i)=>[o,i]));
     list.forEach(([txt,key])=>{const b=el('button','opt'+(q.t==='ic'?(' big '+(key==='itme'?'itme':'cekme')):''),esc(txt));
       b.onclick=()=>{if(answered||(P&&P.lock))return;const ok=q.t==='ic'?key===q.a:key===0;b.classList.add(ok?'ok':'no');
         if(!ok)[...opts.children].forEach((x,i)=>{const k=list[i][1];if(q.t==='ic'?k===q.a:k===0)x.classList.add('ok');});fin(ok,txt);};opts.appendChild(b);});
     card.appendChild(opts);}
+  else if(q.t==='kutup')buildKutup(q,card,fin);
   else if(q.t==='ok')buildOk(q,card,fin);
   else if(q.t==='sirala')buildSort(q,card,fin);
   return card;}
+/* --- mıknatıs kutup sorusu --- */
+function kutupSvg(f){const o=p=>p==='N'?'S':p==='S'?'N':'';const col=p=>p==='N'?'#E2474F':p==='S'?'#3B82C4':p==='?'?'#FFE680':'#C7CCD3';
+  const bar=(l,r,x)=>`<rect x="${x}" y="20" width="70" height="50" rx="8" fill="${col(l)}" stroke="#3A2A2A" stroke-width="4"/><rect x="${x+70}" y="20" width="70" height="50" rx="8" fill="${col(r)}" stroke="#3A2A2A" stroke-width="4"/><text x="${x+35}" y="55" font-size="30" font-weight="700" fill="${l==='?'?'#3A2A2A':'#fff'}" text-anchor="middle" font-family="Poppins,Arial">${l}</text><text x="${x+105}" y="55" font-size="30" font-weight="700" fill="${r==='?'?'#3A2A2A':'#fff'}" text-anchor="middle" font-family="Poppins,Arial">${r}</text>`;
+  return `<svg viewBox="0 0 340 90" class="kutupsvg">${bar(o(f[0]),f[0],6)}${bar(f[1],o(f[1]),194)}</svg>`;}
+function buildKutup(q,card,fin){card.appendChild(el('div','qhead',`<div class="qtext"><div class="s">İki mıknatısı birbirine yaklaştırıyoruz.</div><div class="q">Bu mıknatıslar birbirini çeker mi, iter mi?</div></div>`));
+  card.appendChild(el('div','kutupvis',kutupSvg(q.f)));const ans=q.f[0]!==q.f[1]?'çeker':'iter';
+  const opts=el('div','opts two-col');[['Çeker','çeker'],['İter','iter']].forEach(([t,k])=>{const b=el('button','opt big '+(k==='çeker'?'itme':'cekme'),t);
+    b.onclick=()=>{if(card.classList.contains('locked'))return;const ok=k===ans;b.classList.add(ok?'ok':'no');if(!ok)[...opts.children].forEach(x=>{if(x.textContent.toLocaleLowerCase('tr')===ans)x.classList.add('ok');});fin(ok,t);};opts.appendChild(b);});
+  card.appendChild(opts);}
 /* --- ok sorusu --- */
 const OBJ={
   araba:'<svg viewBox="0 0 120 80"><rect x="8" y="34" width="104" height="28" rx="10" fill="#E2474F" stroke="#2A2346" stroke-width="4"/><path d="M30 34 L42 14 H80 L94 34Z" fill="#E2474F" stroke="#2A2346" stroke-width="4" stroke-linejoin="round"/><path d="M46 18h14v14H40zM66 18h12l10 14H66z" fill="#BFE6FA" stroke="#2A2346" stroke-width="3"/><circle cx="32" cy="64" r="11" fill="#2A2346"/><circle cx="88" cy="64" r="11" fill="#2A2346"/><circle cx="32" cy="64" r="4" fill="#ccc"/><circle cx="88" cy="64" r="4" fill="#ccc"/><rect x="104" y="40" width="8" height="8" rx="2" fill="#FFE066"/></svg>',
@@ -181,7 +196,7 @@ function answer(P,q,ok,given,extra,card){P.lock=true;const ms=performance.now()-
     st&&st.react('yay');}
   else{P.wrong++;P.streak=0;P.wrongRun++;SES.no();card.classList.add('shake');st&&st.react('uzgun');}
   P.fuel=Math.min(10,P.fuel);st&&st.setFuel(P.fuel);updHud(P);
-  if(q.t==='mc'||q.t==='ic'){P.fastRun=ms<2000?P.fastRun+1:0;}
+  if(q.t==='mc'||q.t==='ic'||q.t==='kutup'){P.fastRun=ms<2000?P.fastRun+1:0;}
   if(P.fastRun>=3)P.acele=true;if(P.wrongRun>=3)P.zorlandi=true;
   if(P.fuel>=10){launch(P);return;}
   const wait=ok?850:1700;
@@ -194,6 +209,8 @@ function weakestInGame(P){let best=null,br=2;for(const k in P.konu){const g=P.ko
 function askHelp(P,why){G.paused=true;const k=weakestInGame(P);$('#helpAv').style.backgroundImage=`url(${AVIMG[P.av]})`;
   $('#helpTitle').textContent=why==='acele'?'Biraz yavaşla, astronot! 🧐':'Roketin yakıtı biraz eksik kaldı! 🚀';
   $('#helpText').textContent=why==='acele'?'Soruları okumadan cevaplıyor gibisin. "'+KONULAR[k].ad+'" konusunu kısa bir videoyla tekrar çalışmak ister misin?':'"'+KONULAR[k].ad+'" konusunu kısa bir videoyla tekrar çalışmak ister misin?';
+  const hasV=!!KONULAR[k].video;$('#helpWatch').hidden=!hasV;$('#helpLater').textContent=hasV?'Sonra':'▶ Devam';
+  if(!hasV)$('#helpText').textContent=why==='acele'?'Soruları okumadan cevaplıyor gibisin. Her soruyu dikkatle okuyarak devam edelim.':'Bu sorular biraz zor geldi. Soruları dikkatle okuyarak devam edelim.';
   modal('m-help');
   $('#helpLater').onclick=()=>{SES.click();modal('m-help',false);P.fastRun=0;P.wrongRun=0;G.paused=false;nextQ(P);};
   $('#helpWatch').onclick=()=>{SES.click();modal('m-help',false);P.fastRun=0;P.wrongRun=0;
@@ -217,7 +234,7 @@ function cupOf(f){return f>=10?'Altın':f>=7?'Gümüş':f>=4?'Bronz':'';}
 function struggling(P){const n=P.correct+P.wrong;return P.acele||P.zorlandi||(n>=4&&P.correct/n<0.5);}
 async function finish(why){const recs=G.players.map(P=>{const n=P.correct+P.wrong;const k=weakestInGame(P);
     const konular=Object.entries(P.konu).map(([kk,g])=>`${KONULAR[kk].ad} ${g.d}/${g.n}`).join('; ');
-    return {tip:'oyun',tarih:new Date().toISOString(),ogrenci:P.name,yer:VERI.yer(),mod:G.two?'İki oyuncu':'Tek oyuncu',sure:G.dur,dogru:P.correct,yanlis:P.wrong,
+    return {tip:'oyun',tarih:new Date().toISOString(),ogrenci:P.name,yer:VERI.yer(),mod:(G.two?'İki oyuncu':'Tek oyuncu')+' · '+(KONU_GRUPLARI.find(x=>x.id===G.grup)||{ad:''}).ad,sure:G.dur,dogru:P.correct,yanlis:P.wrong,
       basari:n?Math.round(P.correct/n*100):0,yakit:P.fuel,kupa:cupOf(P.fuel),seri:P.best,acele:P.acele?'Evet':'',zorlandi:struggling(P)?'Evet':'',
       zayif:P.answers.some(a=>!a.ok)?KONULAR[k].ad:'',konular,yanlislar:P.answers.filter(a=>!a.ok).map(a=>a.id).join(', '),
       _wrong:P.answers.filter(a=>!a.ok)};});
@@ -226,7 +243,7 @@ async function finish(why){const recs=G.players.map(P=>{const n=P.correct+P.wron
   showResult(why,recs,sent);netInfo();}
 function sentLine(s){return s==='tamam'?'✓ Sonucun öğretmenine gönderildi.':s==='bekliyor'?'İnternet gelince sonucun öğretmenine gönderilecek.':'Sonucun bu cihaza kaydedildi.';}
 function cupsHtml(f){return `<div class="cups">${[['🥉','Bronz Kupa',4],['🥈','Gümüş Kupa',7],['🏆','Altın Kupa',10]].map(([e,n,v])=>`<div class="cup ${cupOf(f)&&n.startsWith(cupOf(f))?'won':''}"><div class="e">${e}</div><b>${n}</b><small>${v} yakıt</small></div>`).join('')}</div>`;}
-function studyHtml(P,i){const k=weakestInGame(P);return `<div class="study"><div class="help-av" style="width:64px;height:64px;background-image:url(${AVIMG[P.av]})"></div><div class="t">${G.two?esc(P.name)+', ':''}"${KONULAR[k].ad}" konusunu tekrar çalışmak ister misin?</div><button class="btn pink" data-study="${i}">▶ Videoyu İzle</button></div>`;}
+function studyHtml(P,i){const k=weakestInGame(P);if(!KONULAR[k].video)return '';return `<div class="study"><div class="help-av" style="width:64px;height:64px;background-image:url(${AVIMG[P.av]})"></div><div class="t">${G.two?esc(P.name)+', ':''}"${KONULAR[k].ad}" konusunu tekrar çalışmak ister misin?</div><button class="btn pink" data-study="${i}">▶ Videoyu İzle</button></div>`;}
 function showResult(why,recs,sent){const box=$('#resultBox');const P=G.players;
   if(!G.two){const p=P[0];const f=p.fuel;const title=f>=10?'Harika, roketin uzaya uçtu! 🚀':f>=7?'Çok iyi! Fırlatmaya az kaldı!':f>=4?'Güzel! Biraz daha yakıt lazım.':'Haydi, tekrar deneyelim!';
     box.innerHTML=`<h2>${title}</h2><div class="res-top"><div class="ring" style="border-color:${p.color}"><b>${f}</b><small>yakıt</small></div>${cupsHtml(f)}</div>
@@ -246,7 +263,7 @@ function showResult(why,recs,sent){const box=$('#resultBox');const P=G.players;
   box.querySelectorAll('[data-wr]').forEach(b=>b.onclick=()=>{SES.click();showWrongs(P[+b.dataset.wr]);});
   box.querySelectorAll('[data-study]').forEach(b=>b.onclick=()=>{SES.click();const p=P[+b.dataset.study];const k=weakestInGame(p);modal('m-result',false);
     openVideo(KONULAR[k].video,{student:p.name,rec:KONULAR[k].video,after:()=>miniCheck(p.name,k,()=>modal('m-result'))});});}
-function wrongCards(list){return list.map(a=>{const q=QBYID[a.id];if(!q)return '';const qt=q.t==='ic'?(q.s+' – itme mi, çekme mi?'):q.q;
+function wrongCards(list){return list.map(a=>{const q=QBYID[a.id];if(!q)return '';const qt=q.t==='ic'?(q.s+' – itme mi, çekme mi?'):q.t==='kutup'?(`Birbirine bakan kutuplar ${q.f[0]} – ${q.f[1]}: çeker mi, iter mi?`):q.q;
   return `<div class="wcard">${q.s&&q.t!=='ic'?`<div class="s">${esc(q.s)}</div>`:''}<div class="q">${esc(qt)}</div><div class="ans"><div class="y"><i>✕ Senin cevabın</i>${esc(a.given)}</div><div class="d"><i>✓ Doğrusu</i>${esc(a.right||correctText(q))}</div></div></div>`;}).join('');}
 function showWrongs(P){$('#wrongList').innerHTML=wrongCards(P.answers.filter(a=>!a.ok))||'<p>Hiç yanlışın yok, harika! 🌟</p>';modal('m-wrongs');}
 
@@ -269,7 +286,7 @@ function closeVideo(){const v=$('#vid');v.pause();modal('m-video',false);const s
 $('#m-video').addEventListener('closed',()=>{const s=VS;if(s){$('#m-video').hidden=false;closeVideo();}});
 
 /* ---------------- mini kontrol ---------------- */
-function miniCheck(name,k,then){const qs=shuffle(SORULAR.filter(q=>q.k===k&&(q.t==='mc'||q.t==='ic'))).slice(0,3);let i=0,d=0;const box=$('#miniBox');modal('m-mini');
+function miniCheck(name,k,then){const qs=shuffle(SORULAR.filter(q=>q.k===k&&(q.t==='mc'||q.t==='ic'||q.t==='kutup'))).slice(0,3);let i=0,d=0;const box=$('#miniBox');modal('m-mini');
   const step=()=>{if(i>=qs.length){const msg=d===3?'Harika! Konuyu çok iyi anladın! 🌟':d===2?'Çok iyi! Biraz daha pratikle tamam. 👍':'Videoyu bir kez daha izlemek iyi olabilir. 💪';
       box.innerHTML=`<h2>Mini Kontrol</h2><div class="ring" style="margin:10px auto;border-color:${d>=2?'#2FA35A':'#E0434F'}"><b>${d}/3</b><small>doğru</small></div><p style="font-size:18px">${msg}</p><div class="row"><button class="big-btn sm" id="miniDone">${G&&!G.ended?'▶ Oyuna Dön':'✓ Tamam'}</button></div>`;
       VERI.send({tip:'mini',tarih:new Date().toISOString(),ogrenci:name,konu:KONULAR[k].ad,dogru:d,toplam:qs.length});VERI.addHistory({tip:'mini',tarih:new Date().toISOString(),ogrenci:name,konu:KONULAR[k].ad,dogru:d,toplam:qs.length});
