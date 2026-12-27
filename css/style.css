@@ -236,3 +236,9 @@ table.rep tr:nth-child(even) td{background:#FAF8FE}
   .splash-box{margin-top:-26vh;gap:10px}.splash-box .big-btn{padding:10px 40px}}
 #bigMsg.sm{font-size:clamp(44px,8vw,100px)}#bigMsg.xs{font-size:clamp(26px,4.5vw,56px);-webkit-text-stroke:4px #fff;top:18%}
 #bigMsg.xs.show{animation:big 2.6s ease-out}
+.konu-sec{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:0 0 18px}
+.konu-sec span{color:#fff;font-weight:700;font-size:18px;margin-right:4px}
+.konu-sec button{background:rgba(255,255,255,.92);color:var(--navy);font-weight:700;font-size:17px;padding:10px 20px;border-radius:999px;border:3px solid transparent;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.konu-sec button.on{background:var(--yel);border-color:var(--yel-d)}
+.kutupvis{display:flex;justify-content:center;padding:4px 0}.kutupsvg{width:min(360px,90%);height:auto}
+.two .kutupsvg{width:min(300px,90%)}
