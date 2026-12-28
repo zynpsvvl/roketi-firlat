@@ -19,8 +19,7 @@ window.KONULAR = {
   yavaslama: { ad: 'Yavaşlatma',         video: 3, renk: '#D9434E', grup: 'kuvvet' },
   yon:       { ad: 'Yön Değiştirme',     video: 4, renk: '#8E6CCF', grup: 'kuvvet' },
   sekil:     { ad: 'Şekil Değiştirme',   video: 5, renk: '#F08A3C', grup: 'kuvvet' },
-  // Mıknatıs videosu hazır olunca video: 7 yapılacak
-  miknatis:  { ad: 'Mıknatıs',           video: null, renk: '#E2474F', grup: 'miknatis' }
+  miknatis:  { ad: 'Mıknatıs',           video: 7, renk: '#E2474F', grup: 'miknatis' }
 };
 // Oyun başındaki konu seçimi
 window.KONU_GRUPLARI = [

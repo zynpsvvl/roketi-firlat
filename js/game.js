@@ -8,7 +8,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const waitFor=(fn,max)=>new Promise(r=>{const t0=performance.now();const tk=()=>{let ok=false;try{ok=fn();}catch(e){ok=true;}if(ok||performance.now()-t0>max)r();else setTimeout(tk,80);};tk();});
 const QBYID=Object.fromEntries(SORULAR.map(q=>[q.id,q]));
-const VIDEO_ADLARI=['Kuvvet Nedir?','Hızlandırıcı Etki','Yavaşlatıcı Etki','Yön Değiştirici Etki','Şekil Değiştirici Etki','Hadi Hatırlayalım!'];
+const VIDEO_ADLARI=['Kuvvet Nedir?','Hızlandırıcı Etki','Yavaşlatıcı Etki','Yön Değiştirici Etki','Şekil Değiştirici Etki','Hadi Hatırlayalım!','Mıknatıslar'];
 const YON={left:'←',right:'→',up:'↑',down:'↓'},YONAD={left:'Sola',right:'Sağa',up:'Yukarı',down:'Aşağı'};
 
 /* ---------------- 3D dünya ---------------- */
