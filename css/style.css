@@ -269,3 +269,6 @@ table.rep tr:nth-child(even) td{background:#FAF8FE}
   .times button{font-size:16px;padding:10px 16px}
   .av{width:124px;font-size:13px}
 }
+/* Veli ve Öğretmen butonları ortaya yakın */
+.splash-foot{justify-content:center;gap:clamp(18px,5vw,64px);bottom:16px}
+.splash-foot .net:empty{display:none}
