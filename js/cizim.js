@@ -1,0 +1,73 @@
+/* Emoji yerine defter tarzı çizimler: soru resimleri (IKONLAR) ve arayüz simgeleri (ui) */
+(function(){
+const K='#3A2A2A',R='#D9434E',T='#2FA79C',Y='#F3C53F',B='#3B82C4',LB='#8FD0EC',O='#F08A3C',BR='#A86B3C',LBR='#D9A066',G='#C7CCD3',P='#FBF8F0',GR='#2FA35A';
+const st=(w=4)=>`stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const sv=b=>`<svg viewBox="0 0 100 100">${b}</svg>`;
+const Q={
+  futbol:sv(`<circle cx="50" cy="50" r="34" fill="#fff" ${st()}/><polygon points="50,37 62,46 57,60 43,60 38,46" fill="${K}"/><path d="M50 37V17M62 46l18-6M57 60l11 15M43 60l-11 15M38 46l-18-6" ${st(3)} fill="none"/>`),
+  bisiklet:sv(`<circle cx="25" cy="64" r="16" fill="none" ${st(5)}/><circle cx="75" cy="64" r="16" fill="none" ${st(5)}/><path d="M25 64L40 38H66L75 64M40 38L52 64H25M52 64L66 38" fill="none" stroke="${R}" stroke-width="5" stroke-linejoin="round"/><path d="M34 30h12M66 38l-4-12h10" ${st(4)} fill="none"/>`),
+  market:sv(`<path d="M8 20h10l8 40h48l8-28H22" fill="none" ${st(5)}/><path d="M22 32h60l-8 28H26z" fill="${T}" ${st(4)}/><path d="M40 32v28M58 32v28" ${st(3)}/><circle cx="34" cy="74" r="6" fill="${K}"/><circle cx="68" cy="74" r="6" fill="${K}"/>`),
+  cekmece:sv(`<rect x="20" y="12" width="60" height="78" rx="4" fill="${LBR}" ${st()}/><rect x="14" y="20" width="60" height="22" rx="3" fill="${LBR}" ${st()}/><rect x="26" y="50" width="48" height="16" rx="2" fill="none" ${st(3)}/><rect x="26" y="70" width="48" height="14" rx="2" fill="none" ${st(3)}/><path d="M36 31h16M42 58h16" ${st(4)}/>`),
+  kapi:sv(`<rect x="26" y="8" width="48" height="84" rx="3" fill="${BR}" ${st()}/><rect x="34" y="18" width="32" height="26" rx="2" fill="none" stroke="#7E4E2A" stroke-width="3"/><rect x="34" y="52" width="32" height="30" rx="2" fill="none" stroke="#7E4E2A" stroke-width="3"/><circle cx="64" cy="50" r="5" fill="${Y}" ${st(3)}/>`),
+  ucurtma:sv(`<polygon points="44,8 72,36 44,72 16,36" fill="${R}" ${st()}/><path d="M44 8v64M16 36h56" stroke="${K}" stroke-width="3"/><path d="M44 72q-4 8 4 12t2 12" fill="none" ${st(3)}/><path d="M44 80l-6 4 6 2zM50 88l6 3-6 3z" fill="${Y}" ${st(2)}/>`),
+  voleybol:sv(`<circle cx="50" cy="50" r="34" fill="#fff" ${st()}/><path d="M50 16q-14 30 6 56M24 30q30-2 52 22M22 64q24-4 44-30" fill="none" stroke="${B}" stroke-width="4"/><circle cx="50" cy="50" r="34" fill="none" ${st()}/>`),
+  ucak:sv(`<path d="M10 54q0-10 14-10h50q16 0 18 10-2 10-18 10H24q-14 0-14-10z" fill="#fff" ${st()}/><path d="M44 46l14-28h10l-6 28M44 62l14 22h10l-6-22M18 44l-6-16h8l12 16" fill="${R}" ${st()}/><path d="M74 48h10" stroke="${LB}" stroke-width="6" stroke-linecap="round"/>`),
+  tren:sv(`<rect x="12" y="36" width="58" height="34" rx="4" fill="${R}" ${st()}/><rect x="52" y="20" width="32" height="50" rx="4" fill="${R}" ${st()}/><rect x="58" y="26" width="20" height="14" rx="2" fill="${LB}" ${st(3)}/><rect x="20" y="18" width="12" height="18" fill="${K}"/><circle cx="26" cy="76" r="9" fill="${K}"/><circle cx="50" cy="76" r="9" fill="${K}"/><circle cx="74" cy="76" r="9" fill="${K}"/><path d="M6 86h88" ${st(4)}/>`),
+  pinpon:sv(`<rect x="44" y="56" width="12" height="32" rx="5" fill="${LBR}" ${st()} transform="rotate(35 50 72)"/><circle cx="40" cy="42" r="26" fill="${R}" ${st()}/><circle cx="80" cy="22" r="8" fill="#fff" ${st(3)}/>`),
+  araba:sv(`<path d="M8 66V54q0-6 6-8l14-4 10-14h26l14 14h8q8 0 8 8v16z" fill="${B}" ${st()}/><path d="M40 32h22l10 12H34z" fill="${LB}" ${st(3)}/><circle cx="28" cy="68" r="10" fill="${K}"/><circle cx="74" cy="68" r="10" fill="${K}"/><circle cx="28" cy="68" r="4" fill="${G}"/><circle cx="74" cy="68" r="4" fill="${G}"/>`),
+  sunger:sv(`<rect x="14" y="40" width="72" height="40" rx="8" fill="${Y}" ${st()}/><rect x="14" y="28" width="72" height="16" rx="6" fill="${T}" ${st()}/><circle cx="30" cy="58" r="4" fill="#C9A13B"/><circle cx="50" cy="66" r="5" fill="#C9A13B"/><circle cx="68" cy="56" r="4" fill="#C9A13B"/><circle cx="40" cy="72" r="3" fill="#C9A13B"/>`),
+  atac:sv(`<path d="M38 74V30a12 12 0 0 1 24 0v42a18 18 0 0 1-36 0V36" fill="none" ${st(9)}/><path d="M38 74V30a12 12 0 0 1 24 0v42a18 18 0 0 1-36 0V36" fill="none" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`),
+  kagityaprak:sv(`<path d="M24 10h38l16 16v64H24z" fill="#fff" ${st()}/><path d="M62 10v16h16" fill="none" ${st(3)}/><path d="M34 40h32M34 52h32M34 64h24" stroke="${G}" stroke-width="4" stroke-linecap="round"/>`),
+  bardak:sv(`<path d="M24 14h52l-6 76H30z" fill="#EAF6FC" ${st()}/><path d="M27 40h46l-4 50H31z" fill="${LB}" opacity=".75"/><path d="M24 14h52l-6 76H30z" fill="none" ${st()}/><path d="M34 22l2 40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+  eldiven:sv(`<path d="M28 90V52l-8-14q-3-6 3-8t9 4l4 8V18q0-6 6-6t6 6v22V12q0-6 6-6t6 6v28V16q0-6 6-6t6 6v26V26q0-6 6-6t6 6v34q0 16-12 30z" fill="${O}" ${st()}/><rect x="26" y="78" width="46" height="14" rx="4" fill="${K}"/>`),
+  kuvvet:sv(`<rect x="46" y="34" width="40" height="40" rx="3" fill="${LBR}" ${st()}/><path d="M50 40l32 28M82 40L50 68" stroke="#B57F45" stroke-width="3"/><path d="M6 54h28" ${st(9)}/><path d="M6 54h28" stroke="${R}" stroke-width="5" stroke-linecap="round"/><path d="M28 42l14 12-14 12z" fill="${R}" ${st(3)}/><path d="M6 80h88" ${st(4)}/>`),
+  bowling:sv(`<circle cx="30" cy="70" r="18" fill="${B}" ${st()}/><circle cx="24" cy="64" r="3" fill="${K}"/><circle cx="32" cy="62" r="3" fill="${K}"/><path d="M68 90q-14 0-10-22 3-12-1-20-5-10 1-26 4-10 10-10t10 10q6 16 1 26-4 8-1 20 4 22-10 22z" fill="#fff" ${st()}/><path d="M60 38h16M60 44h16" stroke="${R}" stroke-width="4"/>`),
+  trafik:sv(`<rect x="32" y="6" width="36" height="78" rx="10" fill="${K}"/><circle cx="50" cy="22" r="9" fill="#7A3A3E"/><circle cx="50" cy="45" r="9" fill="#7A6A3A"/><circle cx="50" cy="68" r="9" fill="${GR}"/><circle cx="50" cy="68" r="14" fill="${GR}" opacity=".25"/><rect x="46" y="84" width="8" height="12" fill="${K}"/>`),
+  kaykay:sv(`<path d="M8 50q4 10 14 10h56q10 0 14-10" fill="${R}" ${st()}/><path d="M8 50q4 10 14 10h56q10 0 14-10" fill="none" ${st()}/><circle cx="28" cy="72" r="8" fill="${Y}" ${st(3)}/><circle cx="72" cy="72" r="8" fill="${Y}" ${st(3)}/><path d="M28 60v4M72 60v4" ${st(4)}/>`),
+  yelkenli:sv(`<path d="M52 10v58" ${st(4)}/><path d="M54 12l30 50H54z" fill="#fff" ${st()}/><path d="M50 22L22 62h28z" fill="${R}" ${st()}/><path d="M12 68h76l-10 16H22z" fill="${BR}" ${st()}/><path d="M6 92q8-6 16 0t16 0 16 0 16 0 16 0" fill="none" stroke="${B}" stroke-width="4" stroke-linecap="round"/>`),
+  dur:sv(`<polygon points="34,8 66,8 90,32 90,64 66,88 34,88 10,64 10,32" fill="${R}" ${st()}/><polygon points="36,15 64,15 83,34 83,62 64,81 36,81 17,62 17,34" fill="none" stroke="#fff" stroke-width="3"/><text x="50" y="58" font-size="24" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins,Arial">DUR</text>`),
+  otobus:sv(`<rect x="8" y="22" width="84" height="50" rx="8" fill="${Y}" ${st()}/><rect x="16" y="30" width="16" height="16" rx="2" fill="${LB}" ${st(3)}/><rect x="38" y="30" width="16" height="16" rx="2" fill="${LB}" ${st(3)}/><rect x="60" y="30" width="16" height="16" rx="2" fill="${LB}" ${st(3)}/><path d="M8 56h84" ${st(3)}/><circle cx="26" cy="74" r="9" fill="${K}"/><circle cx="74" cy="74" r="9" fill="${K}"/>`),
+  kizak:sv(`<rect x="20" y="40" width="60" height="12" rx="4" fill="${R}" ${st()}/><path d="M28 52v14M50 52v14M72 52v14" ${st(4)}/><path d="M10 66h70q12 0 12-12" fill="none" ${st(6)}/><path d="M8 84q20-6 40-4t44 0" fill="none" stroke="${LB}" stroke-width="5" stroke-linecap="round"/>`),
+  basket:sv(`<circle cx="50" cy="50" r="34" fill="${O}" ${st()}/><path d="M16 50h68M50 16v68M26 26q14 24 0 48M74 26q-14 24 0 48" fill="none" ${st(3)}/>`),
+  duvar:sv(`<rect x="56" y="8" width="38" height="84" fill="${R}" ${st()}/><path d="M56 29h38M56 50h38M56 71h38M75 8v21M66 29v21M84 29v21M75 50v21M66 71v21M84 71v21" stroke="${K}" stroke-width="3"/><circle cx="36" cy="54" r="15" fill="#fff" ${st()}/><path d="M28 46q8 8 0 16M44 46q-8 8 0 16" stroke="${R}" stroke-width="3" fill="none"/><path d="M6 44h10M4 54h10M6 64h10" ${st(3)}/>`),
+  bilardo:sv(`<circle cx="50" cy="50" r="34" fill="${K}"/><circle cx="50" cy="44" r="15" fill="#fff"/><text x="50" y="52" font-size="22" font-weight="700" fill="${K}" text-anchor="middle" font-family="Poppins,Arial">8</text><path d="M30 30q6-8 14-10" stroke="#fff" stroke-width="4" opacity=".6" stroke-linecap="round" fill="none"/>`),
+  badminton:sv(`<path d="M30 20h40L58 66H42z" fill="#fff" ${st()}/><path d="M40 20l6 46M60 20l-6 46M50 20v46" stroke="${G}" stroke-width="3"/><path d="M30 20h40L58 66H42z" fill="none" ${st()}/><path d="M40 66h20v8q0 12-10 12t-10-12z" fill="${R}" ${st()}/>`),
+  ekmek:sv(`<path d="M10 64q0-30 40-30t40 30q0 12-12 12H22q-12 0-12-12z" fill="${LBR}" ${st()}/><path d="M32 46l8 12M48 42l8 14M64 46l8 12" stroke="#B57F45" stroke-width="4" stroke-linecap="round"/>`),
+  vazo:sv(`<path d="M38 10h24v8q-2 6 6 14 14 14 12 30-2 24-30 28-28-4-30-28-2-16 12-30 8-8 6-14z" fill="${O}" ${st()}/><path d="M24 52h52M26 64h48" stroke="${K}" stroke-width="3"/><path d="M36 10h28" ${st(5)}/>`),
+  balon:sv(`<ellipse cx="50" cy="40" rx="26" ry="32" fill="${R}" ${st()}/><path d="M46 72h8l-4 6z" fill="${R}" ${st(3)}/><path d="M50 78q-8 8 0 14" fill="none" ${st(3)}/><path d="M36 26q4-8 12-10" stroke="#fff" stroke-width="4" opacity=".6" stroke-linecap="round" fill="none"/>`),
+  pusula:sv(`<circle cx="50" cy="50" r="38" fill="${Y}" ${st()}/><circle cx="50" cy="50" r="30" fill="#fff" ${st(3)}/><polygon points="50,22 58,50 42,50" fill="${R}" ${st(3)}/><polygon points="50,78 58,50 42,50" fill="${B}" ${st(3)}/><circle cx="50" cy="50" r="4" fill="${K}"/><text x="50" y="18" font-size="11" font-weight="700" fill="${K}" text-anchor="middle" font-family="Poppins,Arial">K</text>`),
+  kaya:sv(`<path d="M8 84L24 50l14 6 14-30 18 20 10-8 14 46z" fill="#9C8E86" ${st()}/><path d="M52 26l8 16-8-4-6 6z" fill="#fff" ${st(3)}/><path d="M30 66l10-4M60 60l10 6" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`),
+  cetvel:sv(`<rect x="8" y="36" width="84" height="28" rx="3" fill="${Y}" ${st()} transform="rotate(-20 50 50)"/><g transform="rotate(-20 50 50)" stroke="${K}" stroke-width="3"><path d="M18 36v10M28 36v6M38 36v10M48 36v6M58 36v10M68 36v6M78 36v10"/></g>`),
+  vida:sv(`<path d="M30 12h40l6 14H24z" fill="${G}" ${st()}/><path d="M42 26h16v50l-8 14-8-14z" fill="#B9C0CE" ${st()}/><path d="M42 36l16-6M42 48l16-6M42 60l16-6M42 72l16-6" stroke="${K}" stroke-width="3"/>`),
+  cengelli:sv(`<path d="M22 64L80 40" ${st(8)}/><path d="M22 64L80 40" stroke="${G}" stroke-width="3"/><path d="M22 72L74 50" ${st(8)}/><path d="M22 72L74 50" stroke="${G}" stroke-width="3"/><circle cx="18" cy="68" r="9" fill="none" ${st(8)}/><circle cx="18" cy="68" r="9" fill="none" stroke="${G}" stroke-width="3"/><path d="M70 34h14q6 0 6 6v10q0 6-6 6H70z" fill="${Y}" ${st()} transform="rotate(-22 78 45)"/>`),
+};
+Object.assign(window.IKONLAR||(window.IKONLAR={}),Q);
+
+/* arayüz simgeleri (24×24) */
+const u=b=>`<svg class="ui-ic" viewBox="0 0 24 24" aria-hidden="true">${b}</svg>`;
+const s2=(w=1.8)=>`stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const UI={
+  roket:u(`<path d="M12 2q5 4 5 11v4H7v-4q0-7 5-11z" fill="#fff" ${s2()}/><path d="M12 2q3 2 4 6H8q1-4 4-6z" fill="${R}" ${s2()}/><circle cx="12" cy="11.5" r="2" fill="${LB}" ${s2(1.4)}/><path d="M7 13l-3 4v3l3-2M17 13l3 4v3l-3-2" fill="${R}" ${s2()}/><path d="M10 18l2 4 2-4" fill="${O}" ${s2(1.4)}/>`),
+  kupa:u(`<path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="${Y}" ${s2()}/><path d="M7 5H4q0 5 4 5M17 5h3q0 5-4 5" fill="none" ${s2()}/><path d="M12 13v4M8 21h8l-1-4H9z" fill="${Y}" ${s2()}/>`),
+  bronz:u(`<path d="M7 2l3 8M17 2l-3 8" stroke="${B}" stroke-width="3"/><circle cx="12" cy="15" r="6" fill="#D4925A" ${s2()}/><text x="12" y="18" font-size="7" font-weight="700" fill="${K}" text-anchor="middle" font-family="Poppins,Arial">3</text>`),
+  gumus:u(`<path d="M7 2l3 8M17 2l-3 8" stroke="${R}" stroke-width="3"/><circle cx="12" cy="15" r="6" fill="#D6DAE2" ${s2()}/><text x="12" y="18" font-size="7" font-weight="700" fill="${K}" text-anchor="middle" font-family="Poppins,Arial">2</text>`),
+  alev:u(`<path d="M12 2q6 6 6 12a6 6 0 0 1-12 0q0-3 2-5 0 3 2 3-1-5 2-10z" fill="${O}" ${s2()}/><path d="M12 13q3 2 3 4a3 3 0 0 1-6 0q0-2 3-4z" fill="${Y}"/>`),
+  yildiz:u(`<polygon points="12,2.5 14.8,8.6 21.4,9.3 16.4,13.8 17.8,20.4 12,17 6.2,20.4 7.6,13.8 2.6,9.3 9.2,8.6" fill="${Y}" ${s2()}/>`),
+  kitap:u(`<path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1z" fill="#fff" ${s2()}/><path d="M12 6v14" ${s2()}/><path d="M5 9h4M5 12h4M15 9h4M15 12h4" stroke="${G}" stroke-width="1.4" stroke-linecap="round"/>`),
+  kilit:u(`<path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" ${s2(2)}/><rect x="5" y="10" width="14" height="11" rx="2" fill="${Y}" ${s2()}/><circle cx="12" cy="15" r="1.6" fill="${K}"/>`),
+  saat:u(`<circle cx="12" cy="13.5" r="8" fill="#fff" ${s2()}/><path d="M12 9v5l3 2M10 2h4M12 2v3.5" fill="none" ${s2()}/>`),
+  tik:u(`<rect x="3" y="3" width="18" height="18" rx="4" fill="${GR}" ${s2()}/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`),
+  ses:u(`<path d="M4 9h4l5-4v14l-5-4H4z" fill="${K}"/><path d="M16 8.5q2 3.5 0 7M18.5 6q4 6 0 12" fill="none" ${s2()}/>`),
+  sesyok:u(`<path d="M4 9h4l5-4v14l-5-4H4z" fill="${K}"/><path d="M16 9l5 6M21 9l-5 6" fill="none" ${s2()}/>`),
+  grafik:u(`<path d="M3 21h18" ${s2()}/><rect x="5" y="12" width="3.5" height="8" fill="${T}" ${s2(1.4)}/><rect x="10.3" y="7" width="3.5" height="13" fill="${Y}" ${s2(1.4)}/><rect x="15.6" y="4" width="3.5" height="16" fill="${R}" ${s2(1.4)}/>`),
+  telefon:u(`<rect x="6" y="2" width="12" height="20" rx="2.5" fill="#fff" ${s2()}/><path d="M10 18.5h4" ${s2()}/>`),
+  simsek:u(`<path d="M13 2L5 13h6l-1 9 8-11h-6z" fill="${Y}" ${s2()}/>`),
+  soru:u(`<circle cx="12" cy="12" r="9.5" fill="${LB}" ${s2()}/><path d="M9.3 9.5a2.8 2.8 0 1 1 3.8 2.6q-1.1.5-1.1 1.9" fill="none" ${s2(2)}/><circle cx="12" cy="17" r="1.2" fill="${K}"/>`),
+  dokun:u(`<path d="M9 21q-3-3-4-6-1-2 1-2.5t3 1.5V5q0-1.5 1.5-1.5T12 5v6l5 1q2 .5 2 2.5L18 21z" fill="#fff" ${s2()}/><path d="M6.5 5.5a4.5 4.5 0 0 1 7-3" fill="none" stroke="${T}" stroke-width="1.6" stroke-linecap="round"/>`),
+  indir:u(`<path d="M12 3v12M7 10l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`),
+};
+window.UIC=UI;
+window.ui=n=>UI[n]||'';
+function fill(){document.querySelectorAll('[data-ic]').forEach(e=>{e.insertAdjacentHTML('beforebegin',UI[e.dataset.ic]||'');e.remove();});}
+fill();
+})();

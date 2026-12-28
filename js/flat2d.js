@@ -20,10 +20,9 @@ function circ(c,x,y,r){c.moveTo(x+r,y);c.arc(x,y,r,0,Math.PI*2);}
 /* Bir şekli tema tarzında çiz: düz temada gölgeli dolgu, defter temasında kayık dolgu + mürekkep çizgi */
 function shape(c,fn,fill,o={}){
   const ink=TH.ink&&o.ink!==false;
-  if(fill){c.save();if(ink&&o.off!==false)c.translate(2.2*CPX,-2.2*CPX);c.beginPath();fn(c);c.fillStyle=fill;c.fill();c.restore();}
+  if(fill){c.save();c.beginPath();fn(c);c.fillStyle=fill;c.fill();c.restore();}
   if(!ink&&TH.shade&&o.shade!=null&&fill){c.save();c.beginPath();fn(c);c.clip();c.fillStyle=`rgba(8,12,40,${o.sa||0.14})`;c.fillRect(o.shade,-50,100,100);c.restore();}
-  if(ink){const lw=(o.lw||2.6)*CPX;c.beginPath();fn(c);c.strokeStyle=TH.ink;c.lineWidth=lw;c.lineJoin='round';c.lineCap='round';c.stroke();
-    c.save();c.translate(-0.9*CPX,1.1*CPX);c.globalAlpha*=0.28;c.lineWidth=lw*0.55;c.stroke();c.restore();}
+  if(ink){const lw=(o.lw||2.6)*CPX;c.beginPath();fn(c);c.strokeStyle=TH.ink;c.lineWidth=lw;c.lineJoin='round';c.lineCap='round';c.stroke();}
 }
 function limb(c,x,y,ang,len,w,col,endCol,endR){const ex=x+Math.sin(ang)*len,ey=y-Math.cos(ang)*len;c.lineCap='round';
   if(TH.ink){c.beginPath();c.moveTo(x,y);c.lineTo(ex,ey);c.strokeStyle=TH.ink;c.lineWidth=w+5*CPX;c.stroke();}
@@ -50,17 +49,13 @@ function drawAstro(c,A){const P=A.p||{},col=A.col;c.save();c.translate(A.x,A.y);
   shape(c,k=>rr(k,-0.4,0.78,0.8,0.72,0.14),col,{shade:0.15});
   shape(c,k=>rr(k,-0.34,0.64,0.68,0.84,0.3),TH.W,{shade:0.12});
   c.save();c.beginPath();rr(c,-0.34,0.64,0.68,0.84,0.3);c.clip();c.fillStyle=col;c.fillRect(-0.4,0.84,0.8,0.11);c.restore();
-  shape(c,k=>circ(k,0.12,1.2,0.07),col,{lw:1.8,off:false});shape(c,k=>circ(k,-0.1,1.2,0.06),'#F3C53F',{lw:1.8,off:false});
   // kollar
   limb(c,-0.36,1.32,-(P.armL||0),0.48,0.2,TH.W,col,0.12);limb(c,0.36,1.32,-(P.armR||0),0.48,0.2,TH.W,col,0.12);
   // kask
   c.save();c.translate(0,1.78);c.rotate(P.head||0);
-  c.lineCap='round';c.beginPath();c.moveTo(0.2,0.3);c.lineTo(0.26,0.56);c.strokeStyle=TH.ink||TH.W;c.lineWidth=0.05;c.stroke();
-  shape(c,k=>circ(k,0.26,0.6,0.07),col,{lw:1.8,off:false});
   shape(c,k=>circ(k,0,0,0.44),TH.W,{shade:0.16});
   shape(c,k=>k.ellipse(0,-0.02,0.31,0.24,0,0,7),TH.visor,{lw:2,off:false});
   c.beginPath();c.ellipse(-0.12,0.06,0.09,0.05,-0.4,0,7);c.fillStyle='rgba(255,255,255,0.75)';c.fill();
-  c.fillStyle=col;c.fillRect(-0.3,-0.42,0.6,0.07);
   c.restore();c.restore();}
 
 /* ---------------- istasyon ---------------- */
@@ -108,24 +103,22 @@ class Station{
     c.beginPath();c.ellipse(0.2,0.02,3.0,0.32,0,0,7);c.fillStyle=TH.shadow;c.fill();
     // kule
     c.save();c.translate(-2.1,0);
-    shape(c,k=>{rr(k,0.1,3.52,1.35,0.16,0.08);},TH.arm);shape(c,k=>{rr(k,0.1,1.92,1.35,0.16,0.08);},TH.arm);
+    shape(c,k=>{rr(k,0.1,3.52,1.35,0.16,0.08);},TH.arm);
     shape(c,k=>rr(k,-0.18,0,0.36,5.85,0.18),TH.tower,{shade:0.04,sa:0.18});
-    c.fillStyle=col;[1.35,3.55].forEach(y=>{shape(c,k=>rr(k,-0.24,y,0.48,0.16,0.07),col,{lw:2,off:false});});
+    c.fillStyle=col;[3.55].forEach(y=>{shape(c,k=>rr(k,-0.24,y,0.48,0.16,0.07),col,{lw:2,off:false});});
     const bk=0.5+0.5*Math.max(0,Math.sin(t*3));c.globalAlpha=0.25*bk;c.beginPath();circ(c,0,5.98,0.42);c.fillStyle=TH.beacon;c.fill();c.globalAlpha=1;
     shape(c,k=>circ(k,0,5.98,0.17),TH.beacon,{lw:2.2});c.restore();
     // rampa
     shape(c,k=>rr(k,-1.95,0,3.9,0.5,0.2),TH.pad,{shade:0.9,sa:0.18});
-    for(let i=0;i<10;i++){const a=0.3+0.7*Math.max(0,Math.sin(t*3-i*0.63));c.globalAlpha=a;c.beginPath();circ(c,-1.62+i*0.36,0.25,0.07);c.fillStyle=col;c.fill();c.globalAlpha=1;}
     shape(c,k=>rr(k,-1.3,0.45,2.6,0.14,0.06),TH.padTop);
     // yakıt deposu
     c.save();c.translate(2.35,0);
-    shape(c,k=>rr(k,-1.2,0.95,0.7,0.14,0.07),TH.arm);
     shape(c,k=>rr(k,-0.7,0,1.4,0.42,0.14),TH.pad,{shade:0.2,sa:0.18});
     shape(c,k=>rr(k,-0.55,0.4,1.1,5.05,0.5),TH.glass,{lw:2.4,off:false});
     if(!TH.ink){c.beginPath();rr(c,-0.55,0.4,1.1,5.05,0.5);c.strokeStyle='rgba(180,200,255,0.35)';c.lineWidth=2*CPX;c.stroke();}
-    this.cells.forEach((cl,i)=>{const y=0.62+i*0.47,k=cl.lit,pop=k>0?1+Math.sin(k*Math.PI)*0.22:1;c.save();c.translate(0,y+0.18);c.scale(pop,pop);
+    this.cells.forEach((cl,i)=>{const y=0.6+i*0.475,k=cl.lit,pop=k>0?1+Math.sin(k*Math.PI)*0.22:1;c.save();c.translate(0,y+0.18);c.scale(pop,pop);
       if(k>0&&!TH.ink){c.globalAlpha=0.22+0.12*Math.sin(t*3+i*0.6);c.beginPath();rr(c,-0.55,-0.27,1.1,0.54,0.18);c.fillStyle=col;c.fill();c.globalAlpha=1;}
-      shape(c,q=>rr(q,-0.42,-0.18,0.84,0.36,0.12),k>0?col:TH.OFF,{lw:2,off:false,shade:0.15});c.restore();});
+      shape(c,q=>rr(q,-0.44,-0.16,0.88,0.32,0.1),k>0?col:TH.OFF,{lw:2,off:false,shade:0.15});c.restore();});
     shape(c,k=>rr(k,-0.62,5.35,1.24,0.3,0.12),TH.cap,{shade:0.25});
     c.restore();
     // kıvılcımlar
@@ -148,7 +141,7 @@ class Station{
     const body=k=>{k.moveTo(-0.55,0);k.quadraticCurveTo(-0.98,1.6,-0.84,2.9);k.quadraticCurveTo(-0.72,3.85,-0.48,4.15);k.lineTo(0.48,4.15);
       k.quadraticCurveTo(0.72,3.85,0.84,2.9);k.quadraticCurveTo(0.98,1.6,0.55,0);k.closePath();};
     shape(c,body,TH.W,{shade:0.22,sa:0.13});
-    c.save();c.beginPath();body(c);c.clip();c.fillStyle=col;c.fillRect(-1.2,0.8,2.4,0.3);c.fillRect(-1.2,3.38,2.4,0.14);c.restore();
+    c.save();c.beginPath();body(c);c.clip();c.fillStyle=col;c.fillRect(-1.2,0.8,2.4,0.3);c.restore();
     if(TH.ink){c.beginPath();body(c);c.strokeStyle=TH.ink;c.lineWidth=2.6*CPX;c.stroke();}
     shape(c,k=>{k.moveTo(-0.48,4.15);k.quadraticCurveTo(-0.46,4.78,0,5.15);k.quadraticCurveTo(0.46,4.78,0.48,4.15);k.closePath();},TH.red,{shade:0.12,sa:0.16});
     shape(c,k=>rr(k,-0.09,-0.02,0.18,1.25,0.09),TH.red,{lw:2.2});
@@ -172,9 +165,9 @@ class World{
   camFor(view,snap){this.view=view;if(snap)this._snap=true;}
   drawBg(c,W,H,d){
     if(!this.bgCache){const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');const L=Math.min(W,H);
-      if(DEFTER){x.fillStyle='#F7EFE1';x.fillRect(0,0,W,H);const st=34*d;x.strokeStyle='rgba(160,145,120,0.22)';x.lineWidth=1.2*d;
+      if(DEFTER){x.fillStyle='#F7EFE1';x.fillRect(0,0,W,H);const st=34*d;x.strokeStyle='rgba(160,145,120,0.12)';x.lineWidth=1.2*d;
         for(let i=st;i<W;i+=st){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke();}for(let j=st;j<H;j+=st){x.beginPath();x.moveTo(0,j);x.lineTo(W,j);x.stroke();}
-        x.strokeStyle='rgba(226,110,120,0.5)';x.lineWidth=2.5*d;x.beginPath();x.moveTo(st*2.2,0);x.lineTo(st*2.2,H);x.stroke();}
+        x.strokeStyle='rgba(226,110,120,0.28)';x.lineWidth=2.5*d;x.beginPath();x.moveTo(st*2.2,0);x.lineTo(st*2.2,H);x.stroke();}
       else{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#090D26');g.addColorStop(0.55,'#141B42');g.addColorStop(1,'#212A5A');x.fillStyle=g;x.fillRect(0,0,W,H);
         const rg=x.createRadialGradient(W*0.75,H*0.25,0,W*0.75,H*0.25,L*0.7);rg.addColorStop(0,'rgba(90,110,200,0.16)');rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(0,0,W,H);}
       this.bgCache=cv;this.planetCache=null;}
@@ -186,8 +179,8 @@ class World{
         c.beginPath();c.arc(0,0,pr,0,7);c.fillStyle='#EE8FB2';c.fill();c.strokeStyle=ink;c.lineWidth=3*d;c.stroke();
         c.beginPath();c.ellipse(0,0,pr*1.9,pr*0.5,0,0,Math.PI);c.strokeStyle=ink;c.lineWidth=5*d;c.stroke();c.strokeStyle='#F3C53F';c.lineWidth=2.5*d;c.stroke();c.restore();c.save();
         const star=(cx,cy,r,col)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*0.45:r;c.lineTo(cx+Math.cos(a)*q,cy+Math.sin(a)*q);}c.closePath();c.fillStyle=col;c.fill();c.strokeStyle=ink;c.lineWidth=2.4*d;c.stroke();};
-        [[0.88,0.12,0.022,'#F3C53F'],[0.3,0.08,0.014,'#8FD0EC'],[0.62,0.2,0.012,'#F3C53F'],[0.94,0.42,0.016,'#EE8FB2'],[0.06,0.48,0.013,'#F3C53F']].forEach(([a,b,r,col])=>star(a*W,b*H,r*L,col));
-        c.beginPath();c.arc(W*0.82,H*0.3,L*0.03,0,7);c.fillStyle='#8FD0EC';c.fill();c.strokeStyle=ink;c.lineWidth=2.6*d;c.stroke();}
+        [[0.88,0.12,0.02,'#F3C53F'],[0.32,0.1,0.013,'#F3C53F']].forEach(([a,b,r,col])=>star(a*W,b*H,r*L,col));
+}
       else{const px=W*0.14,py=H*0.2,pr=L*0.12;c.translate(px,py);
         c.beginPath();c.arc(0,0,pr,0,7);c.fillStyle='#273069';c.fill();
         c.save();c.beginPath();c.arc(0,0,pr,0,7);c.clip();c.beginPath();c.arc(pr*0.35,pr*0.2,pr*1.05,0,7);c.fillStyle='#1E2659';c.fill();
@@ -209,11 +202,11 @@ class World{
     // zemin
     const gy=0,left=-cx/s-1,right=(w-cx)/s+1,bot=-(h-cy)/s-midY-1;
     c.beginPath();c.moveTo(left,gy-0.35);c.quadraticCurveTo((left+right)/2,gy+0.55,right,gy-0.35);c.lineTo(right,bot);c.lineTo(left,bot);c.closePath();
-    if(DEFTER){c.save();c.clip();c.strokeStyle='rgba(58,42,42,0.18)';c.lineWidth=2*CPX;for(let x=Math.floor(left);x<right;x+=0.35){c.beginPath();c.moveTo(x,gy+0.6);c.lineTo(x+1.2,bot);c.stroke();}c.restore();
+    if(DEFTER){c.fillStyle='rgba(233,220,192,0.45)';c.fill();
       c.beginPath();c.moveTo(left,gy-0.35);c.quadraticCurveTo((left+right)/2,gy+0.55,right,gy-0.35);c.strokeStyle=TH.ink;c.lineWidth=3*CPX;c.stroke();}
     else{c.fillStyle='#262F60';c.fill();c.save();c.clip();c.beginPath();c.moveTo(left,gy-0.95);c.quadraticCurveTo((left+right)/2,gy-0.05,right,gy-0.95);c.lineTo(right,bot);c.lineTo(left,bot);c.closePath();c.fillStyle='#202853';c.fill();c.restore();}
-    this.craters.forEach(([x,y,r])=>{if(DEFTER)shape(c,k=>k.ellipse(x,y,r,r*0.22,0,0,7),'#E9DCC0',{lw:2.2});else{c.beginPath();c.ellipse(x,y,r,r*0.22,0,0,7);c.fillStyle='#1A2148';c.fill();c.beginPath();c.ellipse(x,y+r*0.05,r*0.85,r*0.15,0,0,Math.PI);c.fillStyle='#2E386E';c.fill();}});
-    this.rocks.forEach(([x,y,r])=>shape(c,k=>k.ellipse(x,y+r*0.35,r,r*0.6,0,0,7),DEFTER?'#E3D3A8':'#3A447E',{shade:x+r*0.2,sa:0.2,lw:2.2}));
+    this.craters.forEach(([x,y,r])=>{if(DEFTER)return;else{c.beginPath();c.ellipse(x,y,r,r*0.22,0,0,7);c.fillStyle='#1A2148';c.fill();c.beginPath();c.ellipse(x,y+r*0.05,r*0.85,r*0.15,0,0,Math.PI);c.fillStyle='#2E386E';c.fill();}});
+    (DEFTER?this.rocks.slice(0,2):this.rocks).forEach(([x,y,r])=>shape(c,k=>k.ellipse(x,y+r*0.35,r,r*0.6,0,0,7),DEFTER?'#E3D3A8':'#3A447E',{shade:x+r*0.2,sa:0.2,lw:2.2}));
     this.stations.forEach(st=>st.draw(c));
     c.setTransform(1,0,0,1,0,0);}
 }
