@@ -21,7 +21,7 @@
   <button class="ib" id="btnBack" title="Geri" hidden>←<span> Geri</span></button>
   <div class="spacer"></div>
   <button class="ib" id="btnMusic" title="Müzik">♫</button>
-  <button class="ib" id="btnSound" title="Ses">🔊</button>
+  <button class="ib" id="btnSound" title="Ses"><i data-ic="ses"></i></button>
   <button class="ib" id="btnFull" title="Tam ekran">⛶</button>
 </div>
 
@@ -33,14 +33,14 @@
     <div class="sub">Kuvvetin Etkileri ve Mıknatıs</div>
     <button class="big-btn" id="btnPlay">▶ OYNA</button>
     <div class="splash-links">
-      <button class="pill" id="btnLearn">📖 Konuyu Öğren</button>
-      <button class="pill" id="btnHow">❓ Nasıl Oynanır?</button>
+      <button class="pill" id="btnLearn"><i data-ic="kitap"></i> Konuyu Öğren</button>
+      <button class="pill" id="btnHow"><i data-ic="soru"></i> Nasıl Oynanır?</button>
     </div>
   </div>
   <div class="splash-foot">
-    <button class="link" id="btnParent">👨‍👩‍👧 Veli</button>
+    <button class="link" id="btnParent">Veli</button>
     <span id="netState" class="net"></span>
-    <button class="link" id="btnTeacher">🔒 Öğretmen</button>
+    <button class="link" id="btnTeacher"><i data-ic="kilit"></i> Öğretmen</button>
   </div>
 </section>
 
@@ -51,11 +51,11 @@
   <div class="mode-cards">
     <button class="mode-card teal" id="modeSingle">
       <div class="mc-ic" id="mcSingleImg"></div>
-      <div><h3>Tek Oyuncu</h3><span class="chip">⏱ <b id="singleSec">60</b> saniye</span><span class="chip y">⭐ Sonucun öğretmenine gider</span><span class="go">▶ Oyna</span></div>
+      <div><h3>Tek Oyuncu</h3><span class="chip"><i data-ic="saat"></i> <b id="singleSec">60</b> saniye</span><span class="chip y"><i data-ic="yildiz"></i> Sonucun öğretmenine gider</span><span class="go">▶ Oyna</span></div>
     </button>
     <button class="mode-card pink" id="modeDouble">
       <div class="mc-ic two" id="mcDoubleImg"></div>
-      <div><h3>İki Oyuncu</h3><span class="chip">⏱ 40, 50 ya da 60 saniye</span><span class="chip p">🚀 Yan yana roket yarışı</span><span class="go">▶ Oyna</span></div>
+      <div><h3>İki Oyuncu</h3><span class="chip"><i data-ic="saat"></i> 40, 50 ya da 60 saniye</span><span class="chip p"><i data-ic="roket"></i> Yan yana roket yarışı</span><span class="go">▶ Oyna</span></div>
     </button>
   </div>
   <p class="hint" id="doubleHint" hidden>İki oyunculu yarış için tahtayı ya da tableti yatay kullanın.</p>
@@ -65,8 +65,9 @@
 <section class="screen" id="s-player" hidden>
   <div class="card wide">
     <h2 id="plTitle">Adını seç</h2>
+    <p class="pl-info" id="plInfo"></p>
     <div id="nameArea">
-      <input id="nameSearch" class="inp" placeholder="🔎 Adını ara..." autocomplete="off">
+      <input id="nameSearch" class="inp" placeholder="Adını ara..." autocomplete="off">
       <div id="nameGrid" class="name-grid"></div>
     </div>
     <div id="nameFree" hidden><input id="nameInput" class="inp big" maxlength="24" placeholder="Adını yaz" autocomplete="off"></div>
@@ -100,11 +101,11 @@
 <div class="modal" id="m-how" hidden><div class="mbox">
   <h2>Nasıl Oynanır?</h2>
   <div class="steps">
-    <div><b>1</b><div class="st-ic">❓</div><h4>Soruyu oku</h4><p>Saat çalışırken soruyu dikkatle oku.</p></div>
-    <div><b>2</b><div class="st-ic">👆</div><h4>Doğru cevabı seç</h4><p>Dokun ya da sürükle. Her sorunun tek cevap hakkı var.</p></div>
-    <div><b>3</b><div class="st-ic">🚀</div><h4>Roketi fırlat</h4><p>Her doğru cevap 1 yakıt. 3 doğru üst üste: Turbo +1! 10 yakıtta roket uçar.</p></div>
+    <div><b>1</b><div class="st-ic"><i data-ic="soru"></i></div><h4>Soruyu oku</h4><p>Saat çalışırken soruyu dikkatle oku.</p></div>
+    <div><b>2</b><div class="st-ic"><i data-ic="dokun"></i></div><h4>Doğru cevabı seç</h4><p>Dokun ya da sürükle. Her sorunun tek cevap hakkı var.</p></div>
+    <div><b>3</b><div class="st-ic"><i data-ic="roket"></i></div><h4>Roketi fırlat</h4><p>Her doğru cevap 1 yakıt. 3 doğru üst üste: Turbo +1! 10 yakıtta roket uçar.</p></div>
   </div>
-  <div class="cups-mini"><span>🥉 4 yakıt <i>Bronz Kupa</i></span><span>🥈 7 yakıt <i>Gümüş Kupa</i></span><span>🏆 10 yakıt <i>Altın Kupa</i></span></div>
+  <div class="cups-mini"><span><i data-ic="bronz"></i> 4 yakıt <i>Bronz Kupa</i></span><span><i data-ic="gumus"></i> 7 yakıt <i>Gümüş Kupa</i></span><span><i data-ic="kupa"></i> 10 yakıt <i>Altın Kupa</i></span></div>
   <button class="big-btn sm" data-close>✓ Anladım</button>
 </div></div>
 
@@ -124,7 +125,7 @@
 </div></div>
 
 <div class="modal" id="m-video" hidden><div class="mbox video-box">
-  <div class="vid-head"><h2>📖 Konuyu Öğren</h2><button class="ib dark" data-close>✕</button></div>
+  <div class="vid-head"><h2>Konuyu Öğren</h2><button class="ib dark" data-close>✕</button></div>
   <div class="vid-body">
     <video id="vid" playsinline controls preload="metadata"></video>
     <div class="chapters" id="chapters"></div>
@@ -142,6 +143,7 @@
 
 <script src="js/config.js"></script>
 <script src="js/questions.js"></script>
+<script src="js/cizim.js"></script>
 <script>window.TEMA2D="defter"</script>
 <script src="js/flat2d.js"></script>
 <script src="js/audio.js"></script>
