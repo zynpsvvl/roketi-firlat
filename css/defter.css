@@ -73,3 +73,8 @@ table.rep th{background:var(--navy)}
 .set-row{background:#fff;border:2px solid var(--line)}
 .topq div{background:#fff;border:2px solid var(--line)}
 #toast{background:var(--navy);border:3px solid var(--ink)}
+/* sadeleştirme */
+.mode-card,.card,.mbox{background-image:none;box-shadow:4px 5px 0 rgba(58,42,42,.14)}
+.mode-card{outline:0;border-left:10px solid var(--teal)}.mode-card.pink{border-left-color:var(--pink)}
+.logo span{text-shadow:none}
+.qcard{background-image:none}

@@ -242,3 +242,14 @@ table.rep tr:nth-child(even) td{background:#FAF8FE}
 .konu-sec button.on{background:var(--yel);border-color:var(--yel-d)}
 .kutupvis{display:flex;justify-content:center;padding:4px 0}.kutupsvg{width:min(360px,90%);height:auto}
 .two .kutupsvg{width:min(300px,90%)}
+
+.pl-info{margin:2px 0 0;font-size:14px;opacity:.75;min-height:1em}
+.name-grid button.played{opacity:.6}.name-grid button.played::after{content:' ✓';color:#1F8A80;font-weight:700}
+.name-grid button.played.on{opacity:1}
+#resultBox .row{flex-wrap:wrap}
+.ui-ic{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.25em;flex:none}
+.st-ic .ui-ic{width:46px;height:46px}
+#resultBox .cup .e svg.ui-ic{width:44px;height:44px}
+.cups-mini .ui-ic{width:1.5em;height:1.5em}
+.ib .ui-ic{width:20px;height:20px;vertical-align:middle}
+.pl .st .ui-ic{width:18px;height:18px;vertical-align:-3px}
