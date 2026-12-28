@@ -78,3 +78,9 @@ table.rep th{background:var(--navy)}
 .mode-card{outline:0;border-left:10px solid var(--teal)}.mode-card.pink{border-left-color:var(--pink)}
 .logo span{text-shadow:none}
 .qcard{background-image:none}
+@media (pointer:fine) and (min-width:700px){
+  .big-btn,.big-btn.pink{border-width:3px;box-shadow:0 4px 0 var(--ink)}
+  .btn{border-width:2px;box-shadow:0 3px 0 var(--ink)}
+  .opt{box-shadow:0 3px 0 rgba(58,42,42,.3)}
+  .ib{border-width:2px;box-shadow:0 2px 0 var(--ink)}
+}
