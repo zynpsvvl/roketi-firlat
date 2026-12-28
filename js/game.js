@@ -19,7 +19,7 @@ let last=performance.now();
 function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(world)world.frame(dt);if(G&&G.running&&!G.paused)tickGame(dt);requestAnimationFrame(loop);}
 function menuScene(){if(!world)return;world.setup([{renk:AVATARLAR[0].renk}]);world.stations[0].setFuel(4);world.stations[0].A.act='el';splashView();}
 function splashView(){if(!world)return;const portrait=innerWidth<innerHeight*0.95;
-  world.camFor(portrait?{top:0.62,bottom:1.0,shiftX:0,zoom:1.0}:{top:0.1,bottom:1.0,shiftX:0.55,zoom:1.45});}
+  world.camFor(portrait?{top:0.62,bottom:1.0,shiftX:0,zoom:1.0}:{top:0.12,bottom:1.0,shiftX:0.68,zoom:1.6});}
 
 /* ---------------- durum ---------------- */
 const S={screen:'s-splash',mode:'single',players:[],pIdx:0,dur:60};
