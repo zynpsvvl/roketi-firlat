@@ -1,0 +1,75 @@
+/* Defter / çizim tarzı tema (style.css'in üstüne yazar) */
+:root{--navy:#6E1E2A;--ink:#3A2A2A;--teal:#2FA79C;--teal-d:#1F7C73;--pink:#D9434E;--pink-d:#A62F3A;--yel:#F3C53F;--yel-d:#C9A13B;
+  --card:#FBF8F0;--soft:#F3EBDD;--line:#E3D3A8;--shadow:6px 7px 0 rgba(58,42,42,.16);--paper:#FBF8F0;
+  --grid:linear-gradient(rgba(160,145,120,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(160,145,120,.16) 1px,transparent 1px)}
+html,body{background:#F7EFE1;color:var(--ink)}
+/* üst çubuk */
+.ib{background:var(--paper);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);color:var(--ink)}
+.ib.pause{background:var(--yel)}.ib.dark{background:var(--soft);border-width:2px;box-shadow:none}
+/* açılış */
+.tag{background:var(--navy);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);letter-spacing:1px}
+.logo span{-webkit-text-stroke:7px var(--ink);text-shadow:5px 7px 0 rgba(58,42,42,.22)}
+.logo .l1{color:var(--paper)}.logo .l2{color:var(--yel)}
+.sub{background:var(--paper);color:var(--navy);border:3px solid var(--ink);box-shadow:4px 5px 0 rgba(58,42,42,.2)}
+.big-btn{background:var(--pink);border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink)}
+.big-btn:active{box-shadow:0 2px 0 var(--ink)}
+.big-btn.pink{background:var(--teal);box-shadow:0 7px 0 var(--ink)}
+.pill{background:var(--yel);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:var(--ink)}
+.link{background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);backdrop-filter:none}
+.net{color:var(--navy)}
+/* paneller */
+#s-mode,#s-player,#s-time{background:rgba(247,239,225,.55)}
+.panel-title{color:var(--navy)}.panel-title h2{text-shadow:none;color:var(--navy)}.panel-title p{color:var(--ink)}
+.konu-sec span{color:var(--navy)}
+.konu-sec button{background:var(--paper);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);color:var(--ink)}
+.konu-sec button.on{background:var(--yel);border-color:var(--ink)}
+.mode-card,.card,.mbox{background-color:var(--paper);background-image:var(--grid);background-size:28px 28px;border:4px solid var(--ink);box-shadow:var(--shadow)}
+.mode-card{border-color:var(--ink);outline:4px solid var(--teal);outline-offset:-10px}.mode-card.pink{outline-color:var(--pink)}
+.mode-card h3,.card h2,.card h3,.mbox h2{color:var(--navy)}
+.chip{border:2px solid var(--ink);background:#E2F4F1;color:var(--teal-d)}.chip.y{background:#FFF1C9;color:#8A6400}.chip.p{background:#FBE0E3;color:var(--pink-d)}
+.go{background:var(--teal);border:2px solid var(--ink)}.pink .go{background:var(--pink)}
+.hint{color:var(--navy)}
+.inp{border:3px solid var(--ink);background:#fff}
+.name-grid button{background:#fff;border:3px solid var(--ink);box-shadow:0 3px 0 rgba(58,42,42,.25);color:var(--ink)}
+.name-grid button.on{background:var(--yel);border-color:var(--ink)}
+.av{background:#EFE3C8;border:4px solid var(--ink);color:var(--ink)}.av.on{border-color:var(--pink);background:#FBE0E3}
+.vs .p{background:#fff;border:3px solid var(--ink)}.vs .p img,.pl img{background:#EFE3C8}
+.times button{border:4px solid var(--ink);background:#fff}.times button.on{background:var(--yel)}
+/* oyun ekranı */
+.pl{background:var(--paper);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.pl .nm{border:2px solid var(--ink)}.pl .fuel i{background:#E9DFC9;border:1px solid rgba(58,42,42,.35)}
+#timer{background:var(--paper);border:4px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.tr-bg{stroke:#E9DFC9}.tr-fg{stroke:var(--teal)}#timer.warn .tr-fg{stroke:var(--pink)}#timerTxt{color:var(--ink)}
+.qcard{background-color:var(--paper);background-image:var(--grid);background-size:28px 28px;border:5px solid var(--c,#2FA79C);box-shadow:0 0 0 3px var(--ink),6px 9px 0 3px rgba(58,42,42,.18)}
+.qcard::before{content:'';position:absolute;left:18px;right:18px;top:-11px;height:14px;background:radial-gradient(circle,var(--ink) 4px,transparent 5px) 0 0/30px 14px repeat-x}
+.qpic{background:#fff;border:3px solid var(--ink)}
+.qtext .q{color:var(--navy)}.qtext .s{color:#6B5B4B}
+.opt{background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 rgba(58,42,42,.3);color:var(--ink)}
+.opt.itme{background:#E2F4EA;color:#1E6B3A;border-color:var(--ink)}.opt.cekme{background:#FBE0E3;color:var(--pink-d);border-color:var(--ink)}
+.opt.ok{border-color:#2F8A4E!important;background:#D9F2E1!important}.opt.no{border-color:var(--pink)!important;background:#FBE0E3!important}
+.okstage{background-color:#fff;background-image:var(--grid);background-size:24px 24px;border:3px solid var(--ink)}
+.tgt{border-color:#BFAE88;background:rgba(255,255,255,.75)}
+.force{border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);background:var(--pink)}
+.item{border:3px solid var(--ink);box-shadow:0 3px 0 rgba(58,42,42,.3)}
+.bin{border-color:var(--yel-d)}.bin:nth-child(1){background:#EEF8F1}.bin:nth-child(2){background:#FDF0F1}
+.checkbtn{border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+#bigMsg{color:var(--pink);-webkit-text-stroke:6px var(--paper);text-shadow:5px 7px 0 rgba(58,42,42,.28)}
+.float{color:var(--yel);-webkit-text-stroke:4px var(--ink)}.float.turbo{background:var(--teal);border:3px solid var(--ink)}
+/* modallar */
+.modal{background:rgba(58,42,42,.35);backdrop-filter:none}
+.btn{border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);background:#fff;color:var(--ink)}
+.btn.ghost{background:#fff;border:3px solid var(--ink)}.btn.teal{background:var(--teal);color:#fff}.btn.pink{background:var(--pink);color:#fff}.btn.yel{background:var(--yel)}
+.steps>div{background:#fff;border:3px solid var(--ink)}.steps b{border:2px solid var(--ink)}
+.cups-mini span{background:#FFF1C9;border:2px solid var(--ink)}
+.ring{background:#fff}.cup{border:3px solid var(--ink);background:#fff}.cup.won{background:#FFF1C9;border-color:var(--ink)}
+.stats span{border:2px solid var(--ink)}
+.study{background:#FFF1C9;border:3px solid var(--ink)}
+.duo .pc{border:4px solid var(--ink);background:#fff}.duo .pc.win{background:#FFF1C9}
+.wcard{background:#fff;border:3px solid var(--ink)}
+.chapters button{background:#fff;border:3px solid var(--ink)}.chapters button.on{background:#FFF1C9}
+.tabs button{border:2px solid var(--ink);background:#fff}.tabs button.on{background:var(--navy);color:#fff}
+table.rep th{background:var(--navy)}
+.rep-wrap{border:3px solid var(--ink);background:#fff}
+.set-row{background:#fff;border:2px solid var(--line)}
+.topq div{background:#fff;border:2px solid var(--line)}
+#toast{background:var(--navy);border:3px solid var(--ink)}
