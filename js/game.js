@@ -108,7 +108,7 @@ function startGame(){const two=S.mode==='double';const dur=two?+($('.times butto
   buildHud();updTimer();G.players.forEach(P=>nextQ(P,true));setGameView();
   if(!VERI.LS.get('rf_howto',false)){VERI.LS.set('rf_howto',true);modal('m-how');$('#m-how').addEventListener('closed',()=>countdownStart(),{once:true});}
   else countdownStart();}
-async function countdownStart(){G.players.forEach(P=>P.slot.style.visibility='hidden');for(const n of ['3','2','1']){bigMsg(n);SES.beep(false);await sleep(800);}
+async function countdownStart(){const g=G;if(!g||g.ended)return;g.players.forEach(P=>P.slot.style.visibility='hidden');for(const n of ['3','2','1']){bigMsg(n);SES.beep(false);await sleep(800);if(G!==g||g.ended)return;}
   bigMsg('Başla!');SES.beep(true);G.players.forEach(P=>{P.slot.style.visibility='';P.lock=false;P.shownAt=performance.now();});G.running=true;}
 function setGameView(){if(!world||!G)return;requestAnimationFrame(()=>{const r=$('#qwrap').getBoundingClientRect();const bottom=Math.max(0.42,(r.top-6)/innerHeight);world.camFor({top:0.1,bottom,shiftX:0});});}
 function buildHud(){const h=$('#hud');h.innerHTML='';G.players.forEach((P,i)=>{const d=el('div','pl'+(i===1?' right':''));d.style.setProperty('--c',P.color);
@@ -204,7 +204,7 @@ function answer(P,q,ok,given,extra,card){P.lock=true;const ms=performance.now()-
     st&&st.react('yay');}
   else{P.wrong++;P.streak=0;P.wrongRun++;SES.no();card.classList.add('shake');st&&st.react('uzgun');}
   P.fuel=Math.min(10,P.fuel);st&&st.setFuel(P.fuel);updHud(P);
-  if(q.t==='mc'||q.t==='ic'||q.t==='kutup'){P.fastRun=ms<2000?P.fastRun+1:0;}
+  if(q.t==='mc'||q.t==='ic'||q.t==='kutup'){P.fastRun=(!ok&&ms<2000)?P.fastRun+1:0;}else if(ok)P.fastRun=0;
   if(P.fastRun>=3)P.acele=true;if(P.wrongRun>=3)P.zorlandi=true;
   if(P.fuel>=10){launch(P);return;}
   const wait=ok?850:1700;
@@ -251,7 +251,7 @@ async function finish(why){const recs=G.players.map(P=>{const n=P.correct+P.wron
   showResult(why,recs,sent);netInfo();}
 function sentLine(s){return s==='tamam'?'✓ Sonucun öğretmenine gönderildi.':s==='bekliyor'?'İnternet gelince sonucun öğretmenine gönderilecek.':'Sonucun bu cihaza kaydedildi.';}
 function cupsHtml(f){return `<div class="cups">${[[ui('bronz'),'Bronz Kupa',4],[ui('gumus'),'Gümüş Kupa',7],[ui('kupa'),'Altın Kupa',10]].map(([e,n,v])=>`<div class="cup ${cupOf(f)&&n.startsWith(cupOf(f))?'won':''}"><div class="e">${e}</div><b>${n}</b><small>${v} yakıt</small></div>`).join('')}</div>`;}
-function studyHtml(P,i){const k=weakestInGame(P);if(!KONULAR[k].video)return '';return `<div class="study"><div class="help-av" style="width:64px;height:64px;background-image:url(${AVIMG[P.av]})"></div><div class="t">${G.two?esc(P.name)+', ':''}"${KONULAR[k].ad}" konusunu tekrar çalışmak ister misin?</div><button class="btn pink" data-study="${i}">▶ Videoyu İzle</button></div>`;}
+function studyHtml(P,i){if(!P.answers.some(a=>!a.ok))return '';const k=weakestInGame(P);if(!KONULAR[k].video)return '';return `<div class="study"><div class="help-av" style="width:64px;height:64px;background-image:url(${AVIMG[P.av]})"></div><div class="t">${G.two?esc(P.name)+', ':''}"${KONULAR[k].ad}" konusunu tekrar çalışmak ister misin?</div><button class="btn pink" data-study="${i}">▶ Videoyu İzle</button></div>`;}
 function showResult(why,recs,sent){const box=$('#resultBox');const P=G.players;
   if(!G.two){const p=P[0];const f=p.fuel;const title=f>=10?'Harika, roketin uzaya uçtu!':f>=7?'Çok iyi! Fırlatmaya az kaldı!':f>=4?'Güzel! Biraz daha yakıt lazım.':'Haydi, tekrar deneyelim!';
     box.innerHTML=`<h2>${title}</h2><div class="res-top"><div class="ring" style="border-color:${p.color}"><b>${f}</b><small>yakıt</small></div>${cupsHtml(f)}</div>
