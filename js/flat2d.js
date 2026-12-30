@@ -207,7 +207,7 @@ class World{
     else{c.fillStyle='#262F60';c.fill();c.save();c.clip();c.beginPath();c.moveTo(left,gy-0.95);c.quadraticCurveTo((left+right)/2,gy-0.05,right,gy-0.95);c.lineTo(right,bot);c.lineTo(left,bot);c.closePath();c.fillStyle='#202853';c.fill();c.restore();}
     this.craters.forEach(([x,y,r])=>{if(DEFTER)return;else{c.beginPath();c.ellipse(x,y,r,r*0.22,0,0,7);c.fillStyle='#1A2148';c.fill();c.beginPath();c.ellipse(x,y+r*0.05,r*0.85,r*0.15,0,0,Math.PI);c.fillStyle='#2E386E';c.fill();}});
     (DEFTER?this.rocks.slice(0,2):this.rocks).forEach(([x,y,r])=>shape(c,k=>k.ellipse(x,y+r*0.35,r,r*0.6,0,0,7),DEFTER?'#E3D3A8':'#3A447E',{shade:x+r*0.2,sa:0.2,lw:2.2}));
-    this.stations.forEach(st=>st.draw(c));
+    if(!this.hideStations)this.stations.forEach(st=>st.draw(c));
     c.setTransform(1,0,0,1,0,0);}
 }
 function avatarImages(){const cv=document.createElement('canvas');cv.width=cv.height=300;const c=cv.getContext('2d');

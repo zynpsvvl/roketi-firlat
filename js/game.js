@@ -13,7 +13,7 @@ const YON={left:'←',right:'→',up:'↑',down:'↓'},YONAD={left:'Sola',right:
 
 /* ---------------- 3D dünya ---------------- */
 let world=null,AVIMG=[];
-try{world=new SPACE.World($('#gl'),$('#bg'));}catch(e){console.warn('3D açılamadı',e);document.body.classList.add('no3d');}
+try{world=new SPACE.World($('#gl'),$('#bg'));world.hideStations=!$('#s-splash').hidden;}catch(e){console.warn('3D açılamadı',e);document.body.classList.add('no3d');}
 function resize(){if(world)world.resize(innerWidth,innerHeight);if(S.screen==='s-game')setGameView();}
 let last=performance.now();
 function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;if(world)world.frame(dt);if(G&&G.running&&!G.paused)tickGame(dt);requestAnimationFrame(loop);}
@@ -25,7 +25,7 @@ function splashView(){if(!world)return;const portrait=innerWidth<innerHeight*0.9
 const S={screen:'s-splash',mode:'single',players:[],pIdx:0,dur:60};
 let G=null;
 
-function show(id){$$('.screen').forEach(s=>s.hidden=s.id!==id);S.screen=id;document.body.classList.toggle('ingame',id==='s-game');$('#btnBack').hidden=!(id==='s-mode'||id==='s-player'||id==='s-time');
+function show(id){$$('.screen').forEach(s=>s.hidden=s.id!==id);S.screen=id;if(world)world.hideStations=id==='s-splash';document.body.classList.toggle('ingame',id==='s-game');$('#btnBack').hidden=!(id==='s-mode'||id==='s-player'||id==='s-time');
   if(id!=='s-game'){if(!G)splashView();}}
 function modal(id,on=true){$('#'+id).hidden=!on;}
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target.matches('[data-close]')){SES.click();m.hidden=true;m.dispatchEvent(new Event('closed'));}}));
